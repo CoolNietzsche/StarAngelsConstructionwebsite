@@ -245,6 +245,18 @@ img { display: block; max-width: 100%; }
 .credential small { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; color: rgba(23,25,27,.63); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
 .credential small svg { color: var(--graphite); }
 
+.capability-strip { padding: 110px 0 118px; }
+.capability-strip__heading { max-width: 620px; }
+.capability-strip__heading h2 { margin: 17px 0 12px; color: var(--paper); font: 500 clamp(38px, 4.6vw, 58px)/1.05 "Barlow Condensed", sans-serif; letter-spacing: -.01em; text-transform: uppercase; }
+.capability-strip__heading h2 em { color: var(--ember); font-style: normal; }
+.capability-strip__heading p { margin: 0; color: rgba(245,242,236,.62); font-size: 14px; line-height: 1.7; max-width: 46ch; }
+.capability-strip__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 52px; }
+.capability-card { position: relative; min-height: 260px; overflow: hidden; background: #25292b; }
+.capability-card img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .8s var(--ease-out); }
+.capability-card:hover img { transform: scale(1.045); }
+.capability-card__veil { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(23,25,27,.86)); }
+.capability-card > span { position: absolute; left: 16px; bottom: 14px; z-index: 1; color: var(--paper); font: 500 20px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+
 .featured-photos { padding: 138px 0 150px; overflow: hidden; }
 .featured-photos__header { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(44px, 9vw, 150px); align-items: end; }
 .featured-photos h2 { margin: 17px 0 0; color: var(--paper); font: 500 clamp(56px, 6.6vw, 96px)/.84 "Barlow Condensed", sans-serif; letter-spacing: -.025em; text-transform: uppercase; }
@@ -602,6 +614,9 @@ img { display: block; max-width: 100%; }
   .hero h1 { font-size: clamp(50px, 15vw, 78px); }
   .hero__lower { align-items: flex-start; flex-direction: column; gap: 24px; margin-top: 28px; }
   .hero__lower p { font-size: 13px; }
+  .capability-strip { padding: 76px 0 84px; }
+  .capability-strip__grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
+  .capability-card { min-height: 170px; }
   .hero__actions { flex-wrap: wrap; gap: 19px; }
   .hero__datum { font-size: 8px; }
   .hero__datum--top { top: 104px; right: 18px; }

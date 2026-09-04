@@ -40,15 +40,15 @@ const pageNumbers: Record<string, string> = {
 };
 
 const pageMeta: Record<string, { title: string; description: string }> = {
-  "/about": { title: "About Star Angels | Construction Finishing in Addis Ababa", description: "Learn about Star Angels Construction PLC, founded in Addis Ababa in 2016 and focused on high-rise construction finishing." },
+  "/about": { title: "About Star Angels | Construction & Finishing in Addis Ababa", description: "Learn about Star Angels Construction PLC, founded in Addis Ababa in 2016 and focused on high-rise construction and finishing." },
   "/founder": { title: "About the Founder | Star Angels", description: "Meet Yared Kebede, General Manager and founder of Star Angels Construction PLC." },
-  "/services": { title: "Services | Star Angels Construction Finishing", description: "Explore Star Angels specialist services: high-rise painting, glass solutions, building decoration, structural cleaning, facade renovation, and consultancy." },
-  "/approach": { title: "How We Work | Star Angels", description: "See how Star Angels scopes, plans, accesses, executes, and hands over construction finishing work." },
+  "/services": { title: "Services | Star Angels Construction & Finishing", description: "Explore Star Angels specialist services: structural and civil construction, high-rise painting, glass solutions, building decoration, facade and structural maintenance, facade renovation, and consultancy." },
+  "/approach": { title: "How We Work | Star Angels", description: "See how Star Angels scopes, plans, accesses, executes, and hands over construction and finishing work." },
   "/work": { title: "Selected Work | Star Angels", description: "Review selected project names associated with Star Angels Construction PLC in Addis Ababa." },
-  "/gallery": { title: "Project Gallery | Star Angels", description: "Explore a developing visual archive of Star Angels construction finishing, facade, glazing, and high-rise work in Addis Ababa." },
+  "/gallery": { title: "Project Gallery | Star Angels", description: "Explore a developing visual archive of Star Angels construction, finishing, facade, glazing, and high-rise work in Addis Ababa." },
   "/procurement": { title: "Procurement Review | Star Angels", description: "Tender-ready information and documentation placeholders for procurement and evaluation teams." },
   "/team": { title: "Leadership Team | Star Angels", description: "Meet the Star Angels leadership team across management, quality, audit, marketing, and architecture." },
-  "/faq": { title: "FAQ | Star Angels Construction Finishing", description: "Answers for owners, developers, property managers, architects, and procurement teams considering Star Angels." },
+  "/faq": { title: "FAQ | Star Angels Construction & Finishing", description: "Answers for owners, developers, property managers, architects, and procurement teams considering Star Angels." },
   "/contact": { title: "Contact Star Angels | Addis Ababa", description: "Request a quote, call the General Manager, message WhatsApp, or find Star Angels on Bole Road in Addis Ababa." },
 };
 
@@ -101,12 +101,12 @@ export function PageHeader({ number, eyebrow, title, intro, image, imageAlt }: {
   return <section className="inner-hero section-dark"><div className="inner-hero__image"><img src={image} alt={imageAlt} fetchPriority="high" /><div className="inner-hero__shade" /></div><div className="page-width inner-hero__inner"><PageMarker number={number} label={eyebrow} light /><Reveal className="inner-hero__copy" delay={0.1}><p className="kicker">Star Angels / Addis Ababa</p><h1>{title}</h1><p className="inner-hero__intro">{intro}</p></Reveal></div><span className="inner-hero__datum">08°59' N / 38°45' E</span></section>;
 }
 
-export function PageCTA({ title = "Bring us the building that needs finishing.", copy = "We will help you scope access, materials, timeline, and handover." }: { title?: string; copy?: string }) {
+export function PageCTA({ title = "Bring us the building — from the ground up, or the finish alone.", copy = "We will help you scope access, materials, timeline, and handover." }: { title?: string; copy?: string }) {
   return <section className="page-cta section-dark"><div className="page-width page-cta__inner"><div><p className="kicker">Start a conversation</p><h2>{title}</h2><p>{copy}</p></div><a className="btn btn--accent" href="/contact">Get a Quote <ArrowUpRight size={16} /></a></div></section>;
 }
 
 function Footer() {
-  return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div></div><div className="page-width footer__bottom"><span>Construction Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
+  return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div></div><div className="page-width footer__bottom"><span>Construction &amp; Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
 }
 
 function normalizedPath(pathname: string): string {
@@ -129,5 +129,5 @@ export function PageShell({ children }: { children: ReactNode }) {
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", meta.title);
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", meta.description);
   }, []);
-  return <div id="top" className="site-shell inner-page"><PageNav /><aside className="index-rail" aria-label="Page index"><span className="index-rail__brand">SA / {currentPage}</span><div className="index-rail__line" /><span className="index-rail__vertical">CONSTRUCTION FINISHING · ADDIS ABABA</span><span className="index-rail__coordinate">08°59' N / 38°45' E</span></aside><main>{children}</main><Footer /><a className="whatsapp-float" href="https://wa.me/251913790984" target="_blank" rel="noreferrer" aria-label="Chat with Star Angels on WhatsApp"><Sparkles size={20} /><span>WhatsApp</span></a></div>;
+  return <div id="top" className="site-shell inner-page"><PageNav /><aside className="index-rail" aria-label="Page index"><span className="index-rail__brand">SA / {currentPage}</span><div className="index-rail__line" /><span className="index-rail__vertical">CONSTRUCTION &amp; FINISHING · ADDIS ABABA</span><span className="index-rail__coordinate">08°59' N / 38°45' E</span></aside><main>{children}</main><Footer /><a className="whatsapp-float" href="https://wa.me/251913790984" target="_blank" rel="noreferrer" aria-label="Chat with Star Angels on WhatsApp"><Sparkles size={20} /><span>WhatsApp</span></a></div>;
 }

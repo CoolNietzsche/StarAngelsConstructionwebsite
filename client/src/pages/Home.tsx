@@ -28,6 +28,11 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 
 const HERO_IMAGE = "/images/star_angels_01_hero_635ad7d7.webp";
 const BRAND_INTRO_IMAGE = "/images/star_angels_02_brand_intro_11f0b72b.webp";
+const STRUCTURAL_IMAGE = "/images/20260822_103127_56eb0e53.jpg";
+const FOUNDATION_IMAGE = "/images/20260822_102654_24a0e43d.jpg";
+const REINFORCEMENT_IMAGE = "/images/20260822_102620_e1b83017.jpg";
+const FORMWORK_IMAGE = "/images/20260822_103122_a25b5275.jpg";
+const CONCRETE_IMAGE = "/images/20260718_123150_c95d4037.jpg";
 const PAINTING_IMAGE = "/images/star_angels_03_painting_42a65dca.webp";
 const GLASS_IMAGE = "/images/star_angels_04_glass_6595aba1.webp";
 const INTERIOR_IMAGE = "/images/star_angels_05_interior_1f2067d8.webp";
@@ -51,46 +56,60 @@ const BIRHANU_PORTRAIT = "/images/birhanu.jpg";
 const services = [
   {
     index: "01",
+    title: "Structural & Civil Construction",
+    short: "Foundations, reinforcement, formwork, and concrete work delivered in-house.",
+    body: "Foundations, reinforcement, formwork, and concrete work delivered in-house — the structural scope everything else on this list gets built on.",
+    image: STRUCTURAL_IMAGE,
+  },
+  {
+    index: "02",
     title: "High-Rise Painting",
     short: "Tower-scale painting, planned around access, weather, and occupancy.",
     body: "From single facades to full tower recoats, planned around access, weather, and occupancy so your building looks new without disrupting the people inside it.",
     image: PAINTING_IMAGE,
   },
   {
-    index: "02",
+    index: "03",
     title: "Glass Solutions",
     short: "Measured, cut, and fitted glazing for a precise structural finish.",
     body: "Every pane measured, cut, and fitted for a precise structural finish — mirrors, curtain walls, and specialty glazing handled by technicians trained for height.",
     image: GLASS_IMAGE,
   },
   {
-    index: "03",
+    index: "04",
     title: "Building Decoration",
     short: "Finishes that move interiors and exteriors from functional to memorable.",
     body: "Interiors and exteriors taken from functional to memorable, aligning finishes with how the space is actually used.",
     image: INTERIOR_IMAGE,
   },
   {
-    index: "04",
-    title: "Structural Cleaning",
+    index: "05",
+    title: "Facade & Structural Maintenance",
     short: "Rope-access and lift-based maintenance for the surfaces you see.",
     body: "Rope-access and lift-based cleaning that keeps glass, stone, and metal surfaces maintained year-round, not just after a one-time job.",
     image: CLEANING_IMAGE,
   },
   {
-    index: "05",
+    index: "06",
     title: "Facade Renovation",
     short: "Repair, resealing, and refinishing in one coordinated scope.",
     body: "Aging exteriors restored to current standards: structural repair, resealing, and refinishing in one coordinated scope.",
     image: RENOVATION_IMAGE,
   },
   {
-    index: "06",
+    index: "07",
     title: "Consultancy",
     short: "A realistic view of scope, cost, and access before budget is committed.",
     body: "Before you commit budget, we scope the finishing work realistically — what it will actually take, cost, and require access-wise.",
     image: CONSULTANCY_IMAGE,
   },
+];
+
+const capabilityPhotos = [
+  ["Foundation", FOUNDATION_IMAGE, "Foundation work on a Star Angels site"],
+  ["Reinforcement", REINFORCEMENT_IMAGE, "Reinforcement grid on a Star Angels site"],
+  ["Formwork", FORMWORK_IMAGE, "Formwork assembly on a Star Angels site"],
+  ["Concrete", CONCRETE_IMAGE, "Concrete work on a Star Angels site"],
 ];
 
 const process = [
@@ -291,7 +310,7 @@ function Home() {
       <aside className="index-rail" aria-label="Page sections">
         <span className="index-rail__brand">SA / 01</span>
         <div className="index-rail__line" />
-        <span className="index-rail__vertical">CONSTRUCTION FINISHING · ADDIS ABABA</span>
+        <span className="index-rail__vertical">CONSTRUCTION &amp; FINISHING · ADDIS ABABA</span>
       </aside>
 
       <main>
@@ -302,12 +321,12 @@ function Home() {
             <div className="hero__image-shade" />
           </motion.div>
           <div className="hero__content page-width">
-            <Reveal className="hero__eyebrow" delay={0.1} y={10}><span>AD / 2016 — PRESENT</span><span className="dot" /><span>HIGH-RISE FINISHING</span></Reveal>
+            <Reveal className="hero__eyebrow" delay={0.1} y={10}><span>AD / 2016 — PRESENT</span><span className="dot" /><span>CONSTRUCTION &amp; FINISHING</span></Reveal>
             <Reveal delay={0.22} y={24}>
-              <h1 id="hero-heading">Transforming<br /><em>Skylines</em> with<br /><span>Precision &amp; Elegance</span></h1>
+              <h1 id="hero-heading">From Foundation<br />to <em>Finish.</em></h1>
             </Reveal>
             <Reveal className="hero__lower" delay={0.36} y={18}>
-              <p>Addis Ababa's premier construction finishing specialist, offering world-class solutions for high-rise buildings.</p>
+              <p>Addis Ababa's construction and finishing contractor, offering full-scope solutions for high-rise buildings.</p>
               <div className="hero__actions">
                 <a className="btn btn--accent" href="#contact">Get a Quote <ArrowUpRight size={16} /></a>
                 <button className="text-link text-link--light" type="button" onClick={() => goTo("work")}>See Our Work <ArrowDownRight size={16} /></button>
@@ -315,23 +334,36 @@ function Home() {
             </Reveal>
           </div>
           <div className="hero__datum hero__datum--top">08°59' N / 38°45' E</div>
-          <div className="hero__datum hero__datum--bottom">THE SHINE ON THE BUILDING<span className="datum-line" /></div>
+          <div className="hero__datum hero__datum--bottom">STRUCTURE TO SKYLINE<span className="datum-line" /></div>
           <button className="hero__scroll" type="button" onClick={() => goTo("services")} aria-label="Scroll to services"><span>Scroll to explore</span><ArrowDownRight size={17} /></button>
+        </section>
+
+        <section className="capability-strip section-dark" aria-labelledby="capability-heading">
+          <div className="page-width">
+            <SectionMarker number="02" label="BUILT, NOT JUST FINISHED" light />
+            <div className="capability-strip__heading">
+              <Reveal><h2 id="capability-heading">Every project starts<br /><em>below the surface.</em></h2></Reveal>
+              <Reveal delay={0.1}><p>Foundations, reinforcement, and formwork — the structural work behind every facade Star Angels finishes.</p></Reveal>
+            </div>
+            <div className="capability-strip__grid">
+              {capabilityPhotos.map(([label, image, alt], index) => <Reveal key={label} delay={index * 0.06} className="capability-card"><img src={image} alt={alt} loading="lazy" /><div className="capability-card__veil" /><span>{label}</span></Reveal>)}
+            </div>
+          </div>
         </section>
 
         <section className="intro section-mineral" id="about" aria-labelledby="intro-heading">
           <div className="page-width intro__layout">
-            <SectionMarker number="02" label="THE SPECIALIST" />
+            <SectionMarker number="03" label="THE SPECIALIST" />
             <Reveal className="intro__headline" delay={0.08}>
-              <p className="kicker">A building is not complete at structure.</p>
-              <h2 id="intro-heading">It becomes <span>real</span> in the finish.</h2>
+              <p className="kicker">Every finish stands on structure done right.</p>
+              <h2 id="intro-heading">We build it. <span>Then</span> we finish it.</h2>
             </Reveal>
             <Reveal className="intro__copy" delay={0.16}>
-              <p>Star Angels makes buildings look finished — and stay finished. From the paint you see at street level to the glass and facade that catch the light above it, we bring precision to the last impression.</p>
+              <p>Star Angels performs the structural work — foundations, reinforcement, concrete — and the finishing work that follows: paint, glass, and facade. One team, accountable for the building from the ground up to the last impression at street level.</p>
               <a className="text-link" href="#story">Meet the company <ArrowUpRight size={16} /></a>
             </Reveal>
           </div>
-          <div className="intro__image" aria-hidden="true"><img src={BRAND_INTRO_IMAGE} alt="" loading="lazy" /><span>02 / COMPANY POSITION</span></div>
+          <div className="intro__image" aria-hidden="true"><img src={BRAND_INTRO_IMAGE} alt="" loading="lazy" /><span>03 / COMPANY POSITION</span></div>
           <div className="ticker" aria-label="Star Angels services marquee">
             <div className="ticker__track">
               {[...services, ...services].map((service, index) => <span key={`${service.index}-${index}`}>{service.title} <i>✳</i></span>)}
@@ -341,7 +373,7 @@ function Home() {
 
         <section className="services section-mineral" id="services" aria-labelledby="services-heading">
           <div className="page-width">
-            <SectionMarker number="03" label="WHAT WE DO" />
+            <SectionMarker number="04" label="WHAT WE DO" />
             <div className="services__heading">
               <Reveal><h2 id="services-heading">The work <em>between</em><br />structure and sky.</h2></Reveal>
               <Reveal delay={0.1}><p>Six specialist services for the surfaces that define how a building is experienced.</p></Reveal>
@@ -369,7 +401,7 @@ function Home() {
         <section className="stats section-dark" aria-label="Star Angels proof points">
           <div className="stats__texture" />
           <div className="page-width stats__inner">
-            <SectionMarker number="04" label="BY THE NUMBERS" light />
+            <SectionMarker number="05" label="BY THE NUMBERS" light />
             <div className="stats__grid">
               <Counter value={50} suffix="+" label="Projects completed" />
               <Counter value={98} suffix="%" label="Client satisfaction" />
@@ -381,14 +413,14 @@ function Home() {
 
         <section className="story section-mineral" id="story" aria-labelledby="story-heading">
           <div className="page-width story__layout">
-            <SectionMarker number="05" label="THE STORY" />
+            <SectionMarker number="06" label="THE STORY" />
             <div className="story__image-col"><div className="story__image-wrap"><img src={ABOUT_IMAGE} alt="Star Angels construction finishing work in Addis Ababa" loading="lazy" /><span className="story__image-note">THE PEOPLE BEHIND THE LAST IMPRESSION</span></div><span className="vertical-label">EST. ADDIS ABABA / 2016</span></div>
             <Reveal className="story__copy" delay={0.1}>
               <p className="kicker">From local contractor to specialist team.</p>
               <h2 id="story-heading">Built for the<br /><span>visible work.</span></h2>
-              <p>Star Angels began in Addis Ababa with a simple idea: high-rise finishing should be done with the same precision the buildings themselves demand. What started as a local contracting outfit has grown into a specialist team trusted with some of the city's most visible facades — the kind of work you see every time you look up.</p>
-              <p>Founder <strong>Yared Kebede</strong> built the company on the belief that construction finishing is where a building's first impression actually happens. A structure can be engineered perfectly and still fall short if the finish — the paint, the glass, the facade — isn't handled by people who understand height, precision, and the realities of working on occupied buildings.</p>
-              <p>Today, Star Angels combines traditional craftsmanship with the technical rigor high-rise work demands: rope access, precision glazing, and finishing systems built to last through Addis Ababa's climate and construction pace.</p>
+              <p>Star Angels began in Addis Ababa in 2016 with a simple idea: buildings should be built and finished with the same precision, from the foundation to the last coat of paint. What started as a local contracting outfit has grown into a specialist team trusted with structural, glazing, and facade work on some of the city's most visible buildings.</p>
+              <p>Founder <strong>Yared Kebede</strong> built the company on the belief that a building is only as good as the hands that construct and finish it. Star Angels self-performs both: structural work like foundations, reinforcement, and concrete, and the finishing work — paint, glass, facade — that people actually see and touch.</p>
+              <p>Today, Star Angels combines structural know-how with the technical rigor high-rise finishing demands: reinforced concrete work, rope access, precision glazing, and finishing systems built to last through Addis Ababa's climate and construction pace.</p>
               <div className="story__signature"><span>Yared Kebede</span><small>General Manager</small></div>
             </Reveal>
           </div>
@@ -397,7 +429,7 @@ function Home() {
         <section className="approach section-dark" id="approach" aria-labelledby="approach-heading">
           <div className="approach__image-wrap"><img src={WHY_IMAGE} alt="Rope-access technician working on a high-rise glass facade" loading="lazy" /><div className="approach__image-shade" /></div>
           <div className="page-width approach__inner">
-            <SectionMarker number="06" label="HOW WE WORK" light />
+            <SectionMarker number="07" label="HOW WE WORK" light />
             <div className="approach__heading"><Reveal><h2 id="approach-heading">A clear line from<br /><em>first look</em> to handover.</h2></Reveal><Reveal delay={0.1}><p>High-rise work gets calmer when the scope, access, safety, and finish are clear from the start.</p></Reveal></div>
             <div className="process-list">
               {process.map(([index, title, copy], step) => (
@@ -409,7 +441,7 @@ function Home() {
 
         <section className="work section-mineral" id="work" aria-labelledby="work-heading">
           <div className="page-width">
-            <SectionMarker number="07" label="SELECTED WORK" />
+            <SectionMarker number="08" label="SELECTED WORK" />
             <div className="work__heading"><Reveal><h2 id="work-heading">Names worth<br /><span>looking up.</span></h2></Reveal><Reveal delay={0.12}><p>Selected projects and places associated with Star Angels. Case study details and project photography are being prepared.</p></Reveal></div>
             <div className="project-grid">
               {projects.map((project, index) => (
@@ -424,8 +456,8 @@ function Home() {
 
         <section className="procurement section-ember" id="procurement" aria-labelledby="procurement-heading">
           <div className="page-width procurement__layout">
-            <SectionMarker number="08" label="FOR EVALUATORS" />
-            <Reveal className="procurement__heading"><p className="kicker">Document-ready by design.</p><h2 id="procurement-heading">Built for<br /><span>Procurement Review.</span></h2><p>Star Angels regularly participates in tender processes for construction finishing work; this section gives procurement and evaluation teams what they need quickly.</p><a className="btn btn--dark" href="mailto:starangelsconstructionplc@gmail.com?subject=Procurement%20document%20request">Request documents <ArrowUpRight size={16} /></a></Reveal>
+            <SectionMarker number="09" label="FOR EVALUATORS" />
+            <Reveal className="procurement__heading"><p className="kicker">Document-ready by design.</p><h2 id="procurement-heading">Built for<br /><span>Procurement Review.</span></h2><p>Star Angels regularly participates in tender processes for construction and finishing work; this section gives procurement and evaluation teams what they need quickly.</p><a className="btn btn--dark" href="mailto:starangelsconstructionplc@gmail.com?subject=Procurement%20document%20request">Request documents <ArrowUpRight size={16} /></a></Reveal>
             <div className="credential-list">
               {[
                 ["01", "Business registration / trade license number", "Available on request"],
@@ -447,8 +479,8 @@ function Home() {
 
         <section className="people section-mineral" aria-labelledby="people-heading">
           <div className="page-width">
-            <SectionMarker number="09" label="LEADERSHIP" />
-            <div className="people__heading"><Reveal><h2 id="people-heading">The team that<br /><em>holds the line.</em></h2></Reveal><Reveal delay={0.1}><p>Leadership, quality, audit, and architecture in one finishing-focused team.</p></Reveal></div>
+            <SectionMarker number="10" label="LEADERSHIP" />
+            <div className="people__heading"><Reveal><h2 id="people-heading">The team that<br /><em>holds the line.</em></h2></Reveal><Reveal delay={0.1}><p>Leadership, quality, audit, and architecture in one construction and finishing team.</p></Reveal></div>
             <div className="team-grid">
               {team.map(([initials, name, role, image], index) => <Reveal key={name} delay={index * 0.05} className="person-card">{image ? <img src={image} alt={`${name}, ${role} of Star Angels`} loading="lazy" /> : <div className="person-card__placeholder person-card__placeholder--dossier" aria-hidden="true"><span>SA</span><i /></div>}<div className="person-card__veil" /><div className="person-card__info"><span>{role}</span><h3>{name}</h3></div></Reveal>)}
             </div>
@@ -456,20 +488,20 @@ function Home() {
         </section>
 
         <section className="testimonials section-dark" aria-labelledby="testimonials-heading">
-          <div className="page-width testimonials__layout"><SectionMarker number="10" label="REFERENCES" light /><Reveal><p className="kicker kicker--light">Proof should come from the people who have seen the work.</p><h2 id="testimonials-heading">Client<br /><span>testimonials.</span></h2><a className="text-link text-link--light" href="mailto:starangelsconstructionplc@gmail.com?subject=Reference%20request">Request references <ArrowUpRight size={16} /></a></Reveal><div className="quote-slots">{testimonials.map(([quote, name, title], index) => <div key={name}><span className="quote-slots__index">0{index + 1}</span><blockquote>“{quote}”</blockquote><cite><strong>{name}</strong><small>{title}</small></cite></div>)}</div></div>
+          <div className="page-width testimonials__layout"><SectionMarker number="11" label="REFERENCES" light /><Reveal><p className="kicker kicker--light">Proof should come from the people who have seen the work.</p><h2 id="testimonials-heading">Client<br /><span>testimonials.</span></h2><a className="text-link text-link--light" href="mailto:starangelsconstructionplc@gmail.com?subject=Reference%20request">Request references <ArrowUpRight size={16} /></a></Reveal><div className="quote-slots">{testimonials.map(([quote, name, title], index) => <div key={name}><span className="quote-slots__index">0{index + 1}</span><blockquote>“{quote}”</blockquote><cite><strong>{name}</strong><small>{title}</small></cite></div>)}</div></div>
         </section>
 
         <section className="faq section-mineral" aria-labelledby="faq-heading">
-          <div className="page-width faq__layout"><SectionMarker number="11" label="QUESTIONS" /><Reveal><p className="kicker">Useful answers before the first walk-through.</p><h2 id="faq-heading">Clear enough<br /><span>to move forward.</span></h2></Reveal><div className="faq-list">{faqs.map(([question, answer], index) => <div className={`faq-item ${activeFaq === index ? "is-open" : ""}`} key={question}><button type="button" onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index}><span>0{index + 1}</span><strong>{question}</strong><ChevronDown size={18} /></button><AnimatePresence initial={false}>{activeFaq === index && <motion.div className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}><p>{answer}</p></motion.div>}</AnimatePresence></div>)}</div></div>
+          <div className="page-width faq__layout"><SectionMarker number="12" label="QUESTIONS" /><Reveal><p className="kicker">Useful answers before the first walk-through.</p><h2 id="faq-heading">Clear enough<br /><span>to move forward.</span></h2></Reveal><div className="faq-list">{faqs.map(([question, answer], index) => <div className={`faq-item ${activeFaq === index ? "is-open" : ""}`} key={question}><button type="button" onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index}><span>0{index + 1}</span><strong>{question}</strong><ChevronDown size={18} /></button><AnimatePresence initial={false}>{activeFaq === index && <motion.div className="faq-answer" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}><p>{answer}</p></motion.div>}</AnimatePresence></div>)}</div></div>
         </section>
 
         <section className="contact section-mineral" id="contact" aria-labelledby="contact-heading">
           <div className="contact__backdrop"><img src={CONTACT_IMAGE} alt="" loading="lazy" /></div>
-          <div className="page-width contact__layout"><SectionMarker number="12" label="START A CONVERSATION" /><Reveal className="contact__heading"><p className="kicker">Bring us the building that needs finishing.</p><h2 id="contact-heading">Ready to Elevate<br />Your Project?</h2><p>Let's collaborate to create something extraordinary.</p><div className="contact__direct"><a href="tel:+251913790984"><Phone size={16} /> +251 913 790 984</a><a href="https://wa.me/251913790984" target="_blank" rel="noreferrer"><Sparkles size={16} /> WhatsApp</a><a href="mailto:starangelsconstructionplc@gmail.com"><Mail size={16} /> Email us</a></div></Reveal><div className="contact__form-wrap"><form className="contact-form" onSubmit={handleSubmit}><div className="form-row"><label>Name<input required name="name" type="text" placeholder="Your name" /></label><label>Email<input required name="email" type="email" placeholder="you@company.com" /></label></div><div className="form-row"><label>Phone<input name="phone" type="tel" placeholder="+251 ..." /></label><label>Service needed<select required name="service" defaultValue=""><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.index}>{service.title}</option>)}</select></label></div><label>Message<textarea required name="message" rows={4} placeholder="Tell us what your building needs." /></label><button className="btn btn--dark btn--wide" type="submit">Send quote request <ArrowUpRight size={16} /></button>{submitted && <p className="form-success" role="status"><Check size={16} /> Your email draft is ready to send.</p>}</form></div><div className="contact__map"><iframe title="Star Angels location on Bole Road, Addis Ababa" src="https://www.google.com/maps?q=Bole+Road,+Addis+Ababa,+Ethiopia&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
+          <div className="page-width contact__layout"><SectionMarker number="13" label="START A CONVERSATION" /><Reveal className="contact__heading"><p className="kicker">Bring us the building — from the ground up, or the finish alone.</p><h2 id="contact-heading">Ready to Elevate<br />Your Project?</h2><p>Let's collaborate to create something extraordinary.</p><div className="contact__direct"><a href="tel:+251913790984"><Phone size={16} /> +251 913 790 984</a><a href="https://wa.me/251913790984" target="_blank" rel="noreferrer"><Sparkles size={16} /> WhatsApp</a><a href="mailto:starangelsconstructionplc@gmail.com"><Mail size={16} /> Email us</a></div></Reveal><div className="contact__form-wrap"><form className="contact-form" onSubmit={handleSubmit}><div className="form-row"><label>Name<input required name="name" type="text" placeholder="Your name" /></label><label>Email<input required name="email" type="email" placeholder="you@company.com" /></label></div><div className="form-row"><label>Phone<input name="phone" type="tel" placeholder="+251 ..." /></label><label>Service needed<select required name="service" defaultValue=""><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.index}>{service.title}</option>)}</select></label></div><label>Message<textarea required name="message" rows={4} placeholder="Tell us what your building needs." /></label><button className="btn btn--dark btn--wide" type="submit">Send quote request <ArrowUpRight size={16} /></button>{submitted && <p className="form-success" role="status"><Check size={16} /> Your email draft is ready to send.</p>}</form></div><div className="contact__map"><iframe title="Star Angels location on Bole Road, Addis Ababa" src="https://www.google.com/maps?q=Bole+Road,+Addis+Ababa,+Ethiopia&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
         </section>
       </main>
 
-      <footer className="site-footer section-dark"><div className="footer__image" aria-hidden="true"><img src={FOOTER_IMAGE} alt="" /></div><div className="page-width footer__top"><Logo light /><p>Construction finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{footerNavItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">FOLLOW</span><a href="#contact">Instagram <Instagram size={14} /></a><a href="#contact">LinkedIn <Linkedin size={14} /></a><span>Social links to be added</span></div></div><div className="page-width footer__bottom"><span>© Star Angels — Construction Finishing, Addis Ababa. Founded 2016.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>
+      <footer className="site-footer section-dark"><div className="footer__image" aria-hidden="true"><img src={FOOTER_IMAGE} alt="" /></div><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{footerNavItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">FOLLOW</span><a href="#contact">Instagram <Instagram size={14} /></a><a href="#contact">LinkedIn <Linkedin size={14} /></a><span>Social links to be added</span></div></div><div className="page-width footer__bottom"><span>© Star Angels — Construction &amp; Finishing, Addis Ababa. Founded 2016.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>
       <a className="whatsapp-float" href="https://wa.me/251913790984" target="_blank" rel="noreferrer" aria-label="Chat with Star Angels on WhatsApp"><Sparkles size={20} /><span>WhatsApp</span></a>
     </div>
   );

@@ -122,6 +122,10 @@ Full plan published as an artifact: positioning pivot, hero-image options, and a
 
 ## Positioning & copy pivot — construction/structural/architectural emphasis
 
-- [ ] Plan and present specific copy for the hero, sub-hero section, and homepage structure before implementing (headline direction, eyebrow, kicker rewrite, "Built, Not Just Finished" proof strip using existing structural-site photography).
-- [ ] Resolve the "Structural Cleaning" service-name collision with the new structural-construction messaging.
-- [ ] Implement approved copy across Home and About/Founder pages once directions are chosen.
+- [x] Planned and presented specific copy for the hero, sub-hero section, and homepage structure before implementing (published as the "Structure to Skyline" plan artifact, SD-08 section).
+- [x] Added a new "Structural & Civil Construction" service (first in the list) and resolved the "Structural Cleaning" naming collision by renaming it to "Facade & Structural Maintenance" — done across Home.tsx and InnerPages.tsx service arrays.
+- [x] Implemented the chosen headline ("From Foundation to Finish.") plus the eyebrow, closing datum, and hero sub-copy.
+- [x] Added the new "Built, Not Just Finished" homepage proof-strip section using real structural site photography (foundation, reinforcement, formwork, concrete) — no new photography needed, renumbered all subsequent homepage section markers.
+- [x] Rewrote every other "finishing-only" spot found in the audit: intro section, About story (Home + About page), Vision/Mission, Founder page, Services page intro, Team page intro, Procurement, Contact, and the footer (both Home.tsx's own footer and the shared SiteChrome.tsx footer used by inner pages).
+- [x] Updated per-page meta descriptions/titles in SiteChrome.tsx's `pageMeta` to reflect the new service list and positioning.
+- [x] Verified and deployed to staging; confirmed via `curl` that the new copy is present in the static prerendered HTML, not just client-rendered.
