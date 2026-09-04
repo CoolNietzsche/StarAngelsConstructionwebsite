@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://starangelsconstructionplc.com/</loc>
+    <loc>https://starangelsconstruction.com/</loc>
+    <lastmod>2026-09-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://starangelsconstructionplc.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/founder</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/approach</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/work</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/gallery</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/procurement</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/team</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://starangelsconstructionplc.com/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://starangelsconstruction.com/about</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://starangelsconstruction.com/founder</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://starangelsconstruction.com/services</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://starangelsconstruction.com/approach</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://starangelsconstruction.com/work</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://starangelsconstruction.com/gallery</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://starangelsconstruction.com/procurement</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://starangelsconstruction.com/team</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://starangelsconstruction.com/faq</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://starangelsconstruction.com/contact</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

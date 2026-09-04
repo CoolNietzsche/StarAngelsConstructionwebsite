@@ -81,7 +81,47 @@ The managed HTTPS preview now loads at the expected proxy URL, the browser conso
 
 ## Leadership content and image-path updates
 
-- [ ] Correct Hibat to **Hibist Kebede** across the About and leadership sections.
-- [ ] Upload and integrate Hibist's supplied portrait.
-- [ ] Change all Birhanu Abate image references to the exact relative path `manus-storage/birhanu.jpg`.
-- [ ] Rebuild and package a clean relative-path cPanel ZIP.
+- [x] Correct Hibat/Hibst to **Hibist Kebede** across the About, Team, and homepage leadership sections.
+- [x] Wire up Hibist's portrait slot at the relative path `manus-storage/hibist.jpg` on the About, Team, and homepage leadership sections (actual image file to be supplied and uploaded to that path).
+- [x] Change all Birhanu Abate image references to the exact relative path `manus-storage/birhanu.jpg` (actual image file to be supplied and uploaded to that path).
+- [x] Rebuild and package a clean relative-path cPanel ZIP (`Star_Angels_cPanel_Upload.zip`).
+
+## Manus-storage cleanup, layout fixes, and roster additions
+
+- [x] Rename `manus-storage/` to `images/`, remove the dead Manus storage-proxy Vite plugin, and restore the real image binaries into source control.
+- [x] Fix the homepage "Work in Motion" section using real gallery photos (site access, site team, workforce access, crew on site) in place of missing files.
+- [x] Remove the black-and-white filter from team portraits (Home and About leadership cards).
+- [x] Standardize Birhanu's and Hibist's portrait crops to Yared's aspect ratio so all leadership photos read at the same scale/framing.
+- [x] Add Dawit Eshetu (Construction Manager) to the team roster (Home and Team page).
+- [x] Rebuild the uniform team/leadership grid layouts (removed the hand-tuned masonry spans and staggered offsets on Home, Team, and About pages).
+
+## Deployment pipeline
+
+- [x] Set up SSH/rsync deployment from this environment to the `staging.starangelsconstruction.com` cPanel subdomain (`/home/staranfo/staging`), leaving `public_html` untouched.
+- [x] Stopped generating the manual cPanel upload ZIP now that direct deploys are in place.
+
+## SEO / AEO plan and implementation ("Structure to Skyline")
+
+Full plan published as an artifact: positioning pivot, hero-image options, and a Now/Next/Later technical roadmap.
+
+- [x] **Now:** fixed the canonical-domain bug (`starangelsconstructionplc.com` → `starangelsconstruction.com`) across index.html, JSON-LD, sitemap, and robots.txt.
+- [x] **Now:** per-route Open Graph/Twitter tags now update (previously only title/description/canonical did).
+- [x] **Now:** upgraded JSON-LD from generic `LocalBusiness` to `GeneralContractor` (confirmed: Star Angels self-performs structural/civil work), added geo/logo/image/priceRange.
+- [x] **Now:** added FAQPage JSON-LD generated from the existing FAQ content (single source of truth).
+- [x] **Now:** added `llms.txt`, explicit AI-crawler allow-list in `robots.txt`, `lastmod` in the sitemap.
+- [x] **Now:** added a host-based `X-Robots-Tag: noindex` for the staging subdomain so it can't get indexed as duplicate content.
+- [x] **Next:** build-time prerendering (`scripts/prerender.mjs`) — every route now serves fully-rendered HTML with correct per-page metadata to non-JS crawlers (GPTBot, ClaudeBot, PerplexityBot, etc.), not just an empty SPA shell.
+- [x] **Next:** route-level code-splitting (Home vs. inner pages as separate JS chunks).
+- [ ] **Later** (needs company input/action, not just code):
+  - [ ] Google Business Profile setup + review generation.
+  - [ ] Real social profiles created and wired into `sameAs` schema.
+  - [ ] Directory/citation (NAP) consistency pass across Ethiopian business directories and construction associations.
+  - [ ] Replace placeholder case studies with real project write-ups (Eagle Hills, Tor-Hailoch, etc.).
+  - [ ] Google Search Console + Bing Webmaster Tools setup/verification.
+  - [ ] Quarterly spot-check: ask ChatGPT/Claude/Perplexity/Gemini for "construction finishing company Addis Ababa" and iterate.
+
+## Positioning & copy pivot — construction/structural/architectural emphasis
+
+- [ ] Plan and present specific copy for the hero, sub-hero section, and homepage structure before implementing (headline direction, eyebrow, kicker rewrite, "Built, Not Just Finished" proof strip using existing structural-site photography).
+- [ ] Resolve the "Structural Cleaning" service-name collision with the new structural-construction messaging.
+- [ ] Implement approved copy across Home and About/Founder pages once directions are chosen.

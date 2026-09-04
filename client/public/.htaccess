@@ -24,4 +24,11 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
+
+  # Keep the staging subdomain out of search results — this build is
+  # shared between staging and production, so the block is host-based.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Host "^staging\." IS_STAGING
+    Header always set X-Robots-Tag "noindex, nofollow" env=IS_STAGING
+  </IfModule>
 </IfModule>

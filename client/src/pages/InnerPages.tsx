@@ -6,53 +6,55 @@ import { ArrowUpRight, Check, ChevronDown, FileCheck2, Mail, MapPin, Phone, Rule
 import { FormEvent, useState } from "react";
 import { PageCTA, PageHeader, PageMarker, PageShell, Reveal } from "@/components/SiteChrome";
 
-const HERO_IMAGE = "/manus-storage/star_angels_01_hero_635ad7d7.webp";
-const BRAND_INTRO_IMAGE = "/manus-storage/star_angels_02_brand_intro_11f0b72b.webp";
-const PAINTING_IMAGE = "/manus-storage/star_angels_03_painting_42a65dca.webp";
-const GLASS_IMAGE = "/manus-storage/star_angels_04_glass_6595aba1.webp";
-const INTERIOR_IMAGE = "/manus-storage/star_angels_05_interior_1f2067d8.webp";
-const CLEANING_IMAGE = "/manus-storage/star_angels_06_cleaning_669e53fa.webp";
-const RENOVATION_IMAGE = "/manus-storage/star_angels_07_renovation_c22e4e33.webp";
-const CONSULTANCY_IMAGE = "/manus-storage/star_angels_08_consultancy_60970b0a.webp";
-const ABOUT_IMAGE = "/manus-storage/star_angels_09_about_91b73d1f.webp";
-const WHY_IMAGE = "/manus-storage/star_angels_10_why_1279d685.webp";
-const SITE_ASSESSMENT_IMAGE = "/manus-storage/star_angels_11_site_assessment_1be849b7.webp";
-const PLANNING_IMAGE = "/manus-storage/star_angels_12_planning_cea383d0.webp";
-const SAFETY_IMAGE = "/manus-storage/star_angels_13_safety_5c0569df.webp";
-const EXECUTION_IMAGE = "/manus-storage/star_angels_14_execution_a120957e.webp";
-const HANDOVER_IMAGE = "/manus-storage/star_angels_15_handover_e1c5677f.webp";
-const PORTFOLIO_A = "/manus-storage/star_angels_16_portfolio_a_66e50b37.webp";
-const PORTFOLIO_B = "/manus-storage/star_angels_17_portfolio_b_830c0502.webp";
-const PORTFOLIO_C = "/manus-storage/star_angels_18_portfolio_c_b36b9eaa.webp";
-const TEAM_IMAGE = "/manus-storage/star_angels_19_team_d82cd949.webp";
-const CONTACT_IMAGE = "/manus-storage/star_angels_20_contact_e1d2d591.webp";
-const FOUNDER_PORTRAIT = "/manus-storage/yared-kebede-founder-portrait_9e1d8bd1.webp";
-const ACTUAL_WORK_HERO = "/manus-storage/20260425_171520_df787677.jpg";
+const HERO_IMAGE = "/images/star_angels_01_hero_635ad7d7.webp";
+const BRAND_INTRO_IMAGE = "/images/star_angels_02_brand_intro_11f0b72b.webp";
+const PAINTING_IMAGE = "/images/star_angels_03_painting_42a65dca.webp";
+const GLASS_IMAGE = "/images/star_angels_04_glass_6595aba1.webp";
+const INTERIOR_IMAGE = "/images/star_angels_05_interior_1f2067d8.webp";
+const CLEANING_IMAGE = "/images/star_angels_06_cleaning_669e53fa.webp";
+const RENOVATION_IMAGE = "/images/star_angels_07_renovation_c22e4e33.webp";
+const CONSULTANCY_IMAGE = "/images/star_angels_08_consultancy_60970b0a.webp";
+const ABOUT_IMAGE = "/images/star_angels_09_about_91b73d1f.webp";
+const WHY_IMAGE = "/images/star_angels_10_why_1279d685.webp";
+const SITE_ASSESSMENT_IMAGE = "/images/star_angels_11_site_assessment_1be849b7.webp";
+const PLANNING_IMAGE = "/images/star_angels_12_planning_cea383d0.webp";
+const SAFETY_IMAGE = "/images/star_angels_13_safety_5c0569df.webp";
+const EXECUTION_IMAGE = "/images/star_angels_14_execution_a120957e.webp";
+const HANDOVER_IMAGE = "/images/star_angels_15_handover_e1c5677f.webp";
+const PORTFOLIO_A = "/images/star_angels_16_portfolio_a_66e50b37.webp";
+const PORTFOLIO_B = "/images/star_angels_17_portfolio_b_830c0502.webp";
+const PORTFOLIO_C = "/images/star_angels_18_portfolio_c_b36b9eaa.webp";
+const TEAM_IMAGE = "/images/star_angels_19_team_d82cd949.webp";
+const CONTACT_IMAGE = "/images/star_angels_20_contact_e1d2d591.webp";
+const FOUNDER_PORTRAIT = "/images/yared-kebede-founder-portrait_9e1d8bd1.webp";
+const HIBIST_PORTRAIT = "/images/hibist.jpg";
+const BIRHANU_PORTRAIT = "/images/birhanu.jpg";
+const ACTUAL_WORK_HERO = "/images/20260425_171520_df787677.jpg";
 
 const galleryArchive = [
-  ["01", "Building exterior", "/manus-storage/20251215_174336_fbe0e42b.jpg", "Site record / December 2025"],
-  ["02", "Building exterior", "/manus-storage/20251215_174342_f7dd517a.jpg", "Site record / December 2025"],
-  ["03", "Facade access", "/manus-storage/20260314_130701_aab6853d.jpg", "Access work / March 2026"],
-  ["04", "Facade access", "/manus-storage/20260314_130703_255be6fb.jpg", "Access work / March 2026"],
-  ["05", "Tower exterior", "/manus-storage/20260425_171520_df787677.jpg", "Site record / April 2026"],
-  ["06", "High-rise exterior", "/manus-storage/20260505_140957_02699100.jpg", "Site record / May 2026"],
-  ["07", "Site team", "/manus-storage/20260506_121229_4d364c8e.jpg", "Workforce record / May 2026"],
-  ["08", "Tower exterior", "/manus-storage/20260506_153901_10cb2b21.jpg", "Site record / May 2026"],
-  ["09", "Concrete work", "/manus-storage/20260718_123150_c95d4037.jpg", "Site record / July 2026"],
-  ["10", "Workforce access", "/manus-storage/20260724_153509_5860a770.jpg", "Site record / July 2026"],
-  ["11", "Structural work", "/manus-storage/20260727_172938_40524469.jpg", "Site record / July 2026"],
-  ["12", "Reinforcement grid", "/manus-storage/20260822_102620_e1b83017.jpg", "Site record / August 2026"],
-  ["13", "Reinforcement grid", "/manus-storage/20260822_102637_bdaef13a.jpg", "Site record / August 2026"],
-  ["14", "Foundation work", "/manus-storage/20260822_102654_24a0e43d.jpg", "Site record / August 2026"],
-  ["15", "Reinforcement grid", "/manus-storage/20260822_102706_6efcb20f.jpg", "Site record / August 2026"],
-  ["16", "Formwork assembly", "/manus-storage/20260822_103122_a25b5275.jpg", "Site record / August 2026"],
-  ["17", "Formwork assembly", "/manus-storage/20260822_103127_56eb0e53.jpg", "Site record / August 2026"],
-  ["18", "Reinforcement work", "/manus-storage/20260822_103204_474d6fe4.jpg", "Site record / August 2026"],
-  ["19", "Reinforcement work", "/manus-storage/20260822_103209_ab59497d.jpg", "Site record / August 2026"],
-  ["20", "Reinforcement work", "/manus-storage/20260822_103215_2fa63568.jpg", "Site record / August 2026"],
-  ["21", "Construction site", "/manus-storage/20260822_112021_a467467b.jpg", "Site record / August 2026"],
-  ["22", "Site access", "/manus-storage/CamScanner 23-01-2026 15.41_39fff258.jpg", "Site record / January 2026"],
-  ["23", "Crew on site", "/manus-storage/Snapchat-1536394265_8f9c3363.jpg", "Workforce record / supplied archive"],
+  ["01", "Building exterior", "/images/20251215_174336_fbe0e42b.jpg", "Site record / December 2025"],
+  ["02", "Building exterior", "/images/20251215_174342_f7dd517a.jpg", "Site record / December 2025"],
+  ["03", "Facade access", "/images/20260314_130701_aab6853d.jpg", "Access work / March 2026"],
+  ["04", "Facade access", "/images/20260314_130703_255be6fb.jpg", "Access work / March 2026"],
+  ["05", "Tower exterior", "/images/20260425_171520_df787677.jpg", "Site record / April 2026"],
+  ["06", "High-rise exterior", "/images/20260505_140957_02699100.jpg", "Site record / May 2026"],
+  ["07", "Site team", "/images/20260506_121229_4d364c8e.jpg", "Workforce record / May 2026"],
+  ["08", "Tower exterior", "/images/20260506_153901_10cb2b21.jpg", "Site record / May 2026"],
+  ["09", "Concrete work", "/images/20260718_123150_c95d4037.jpg", "Site record / July 2026"],
+  ["10", "Workforce access", "/images/20260724_153509_5860a770.jpg", "Site record / July 2026"],
+  ["11", "Structural work", "/images/20260727_172938_40524469.jpg", "Site record / July 2026"],
+  ["12", "Reinforcement grid", "/images/20260822_102620_e1b83017.jpg", "Site record / August 2026"],
+  ["13", "Reinforcement grid", "/images/20260822_102637_bdaef13a.jpg", "Site record / August 2026"],
+  ["14", "Foundation work", "/images/20260822_102654_24a0e43d.jpg", "Site record / August 2026"],
+  ["15", "Reinforcement grid", "/images/20260822_102706_6efcb20f.jpg", "Site record / August 2026"],
+  ["16", "Formwork assembly", "/images/20260822_103122_a25b5275.jpg", "Site record / August 2026"],
+  ["17", "Formwork assembly", "/images/20260822_103127_56eb0e53.jpg", "Site record / August 2026"],
+  ["18", "Reinforcement work", "/images/20260822_103204_474d6fe4.jpg", "Site record / August 2026"],
+  ["19", "Reinforcement work", "/images/20260822_103209_ab59497d.jpg", "Site record / August 2026"],
+  ["20", "Reinforcement work", "/images/20260822_103215_2fa63568.jpg", "Site record / August 2026"],
+  ["21", "Construction site", "/images/20260822_112021_a467467b.jpg", "Site record / August 2026"],
+  ["22", "Site access", "/images/CamScanner 23-01-2026 15.41_39fff258.jpg", "Site record / January 2026"],
+  ["23", "Crew on site", "/images/Snapchat-1536394265_8f9c3363.jpg", "Workforce record / supplied archive"],
 ];
 
 const services = [
@@ -73,9 +75,9 @@ const process = [
 ];
 
 const projects = [["La'Gahare", "Project details pending", "Location pending"], ["Eagle Hills Project", "High-Rise Finishing", "Addis Ababa, Ethiopia"], ["East African Holding", "High-Rise Development", "Multiple sites, Addis Ababa"], ["Piassa", "Project details pending", "Location pending"], ["PPP Project", "Project details pending", "Location pending"], ["Tor-Hailoch Project", "Commercial & Residential", "Tor Hailoch, Addis Ababa"], ["Anbessa Project", "Structural Finishing", "Addis Ababa, Ethiopia"]];
-const people = [["YK", "Yared Kebede", "General Manager / Founder", "Visionary Leader · Exceptional Organizer · Rapid Learner"], ["HK", "Hibst Kebede", "Vice Manager", "Balanced Decision-Maker · Empathetic Leader · Problem Solver"], ["HE", "Henok Kebede", "Auditor", "Financial Expert · Detail Oriented · Analytical Thinker"], ["BA", "Birhanu Abate", "Quality Manager", "Meticulous Inspector · Standards-Driven · Process Focused"], ["MK", "Meskerem Kebede", "Marketing Manager", "Bio details pending"], ["MY", "Meron Yeshiwond", "Architect", "Bio details pending"]];
+const people = [["YK", "Yared Kebede", "General Manager / Founder", "Visionary Leader · Exceptional Organizer · Rapid Learner", FOUNDER_PORTRAIT], ["HK", "Hibist Kebede", "Vice Manager", "Balanced Decision-Maker · Empathetic Leader · Problem Solver", HIBIST_PORTRAIT], ["HE", "Henok Kebede", "Auditor", "Financial Expert · Detail Oriented · Analytical Thinker", ""], ["BA", "Birhanu Abate", "Quality Manager", "Meticulous Inspector · Standards-Driven · Process Focused", BIRHANU_PORTRAIT], ["MK", "Meskerem Kebede", "Marketing Manager", "Bio details pending", ""], ["MY", "Meron Yeshiwond", "Architect", "Bio details pending", ""], ["DE", "Dawit Eshetu", "Construction Manager", "Bio details pending", ""]];
 const aboutValues = [["Quality", "Prioritizing meticulous craftsmanship and using only the finest materials to ensure lasting beauty and durability."], ["Innovation", "Embracing cutting-edge techniques and technologies to provide creative solutions."], ["Customer Focus", "Valuing clients' needs and preferences, working closely with them to achieve their desired outcomes."], ["Integrity", "Conducting business with honesty, fairness, and ethical practices."]];
-const aboutLeadership = [["Yared Kebede", "General Manager", FOUNDER_PORTRAIT, "Yared Kebede, General Manager of Star Angels"], ["Hibat Kebede", "Vice Manager", "", "Profile record / to be supplied"], ["Henok Kebede", "Auditor", "", "Profile record / to be supplied"]];
+const aboutLeadership = [["Yared Kebede", "General Manager", FOUNDER_PORTRAIT, "Yared Kebede, General Manager of Star Angels"], ["Hibist Kebede", "Vice Manager", HIBIST_PORTRAIT, "Hibist Kebede, Vice Manager of Star Angels"], ["Henok Kebede", "Auditor", "", "Profile record / to be supplied"]];
 const faqs = [["What areas do you serve?", "We're based in Addis Ababa and work throughout the city on high-rise and commercial buildings."], ["Do you handle occupied buildings?", "Yes — our access methods and scheduling are built around minimizing disruption to tenants and operations."], ["Can you provide documentation for tender submissions?", "Yes, we provide registration, licensing, insurance, and project-history documentation on request."], ["What's your typical project timeline?", "It depends on scope and building size; we provide a clear timeline as part of every proposal."], ["Do you offer consultancy without a full project commitment?", "Yes — our consultancy service is available standalone for planning and budgeting support."]];
 
 export function AboutPage() {
@@ -109,7 +111,7 @@ export function ProcurementPage() {
 }
 
 export function TeamPage() {
-  return <PageShell><PageHeader number="07" eyebrow="Leadership" title={<>The team that<br /><em>holds the line.</em></>} intro="Leadership, quality, audit, and architecture in one finishing-focused team." image={TEAM_IMAGE} imageAlt="Star Angels leadership team group portrait" /><section className="inner-section section-mineral"><div className="page-width"><PageMarker number="08" label="THE PEOPLE" /><div className="team-detail-photo"><img src={TEAM_IMAGE} alt="Star Angels leadership team group portrait" loading="lazy" /><span>LEADERSHIP / GROUP PORTRAIT</span></div><div className="team-detail-grid">{people.map(([initials, name, role, descriptor], i) => <Reveal key={name} className="team-detail-card" delay={i * 0.04}><div className="team-detail-card__placeholder"><span>{initials}</span><small>Portrait<br />coming soon</small></div><p className="kicker">{role}</p><h2>{name}</h2><p className="team-detail-card__descriptor">{descriptor}</p></Reveal>)}</div></div></section><PageCTA title="Talk to the General Manager." copy="For project, procurement, or partnership questions, call or email the Star Angels team." /></PageShell>;
+  return <PageShell><PageHeader number="07" eyebrow="Leadership" title={<>The team that<br /><em>holds the line.</em></>} intro="Leadership, quality, audit, and architecture in one finishing-focused team." image={TEAM_IMAGE} imageAlt="Star Angels leadership team group portrait" /><section className="inner-section section-mineral"><div className="page-width"><PageMarker number="08" label="THE PEOPLE" /><div className="team-detail-photo"><img src={TEAM_IMAGE} alt="Star Angels leadership team group portrait" loading="lazy" /><span>LEADERSHIP / GROUP PORTRAIT</span></div><div className="team-detail-grid">{people.map(([initials, name, role, descriptor, image], i) => <Reveal key={name} className="team-detail-card" delay={i * 0.04}>{image ? <img className="team-detail-card__portrait" src={image} alt={`${name}, ${role} of Star Angels`} loading="lazy" /> : <div className="team-detail-card__placeholder"><span>{initials}</span><small>Portrait<br />coming soon</small></div>}<p className="kicker">{role}</p><h2>{name}</h2><p className="team-detail-card__descriptor">{descriptor}</p></Reveal>)}</div></div></section><PageCTA title="Talk to the General Manager." copy="For project, procurement, or partnership questions, call or email the Star Angels team." /></PageShell>;
 }
 
 export function FAQPage() {

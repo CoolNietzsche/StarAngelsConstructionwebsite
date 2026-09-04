@@ -26,25 +26,27 @@ import {
 } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-const HERO_IMAGE = "/manus-storage/star_angels_01_hero_635ad7d7.webp";
-const BRAND_INTRO_IMAGE = "/manus-storage/star_angels_02_brand_intro_11f0b72b.webp";
-const PAINTING_IMAGE = "/manus-storage/star_angels_03_painting_42a65dca.webp";
-const GLASS_IMAGE = "/manus-storage/star_angels_04_glass_6595aba1.webp";
-const INTERIOR_IMAGE = "/manus-storage/star_angels_05_interior_1f2067d8.webp";
-const CLEANING_IMAGE = "/manus-storage/star_angels_06_cleaning_669e53fa.webp";
-const RENOVATION_IMAGE = "/manus-storage/star_angels_07_renovation_c22e4e33.webp";
-const CONSULTANCY_IMAGE = "/manus-storage/star_angels_08_consultancy_60970b0a.webp";
-const ABOUT_IMAGE = "/manus-storage/star_angels_09_about_91b73d1f.webp";
-const WHY_IMAGE = "/manus-storage/star_angels_10_why_1279d685.webp";
-const PORTFOLIO_A = "/manus-storage/star_angels_16_portfolio_a_66e50b37.webp";
-const PORTFOLIO_B = "/manus-storage/star_angels_17_portfolio_b_830c0502.webp";
-const PORTFOLIO_C = "/manus-storage/star_angels_18_portfolio_c_b36b9eaa.webp";
-const TEAM_IMAGE = "/manus-storage/star_angels_19_team_d82cd949.webp";
-const CONTACT_IMAGE = "/manus-storage/star_angels_20_contact_e1d2d591.webp";
-const FOOTER_IMAGE = "/manus-storage/star_angels_21_footer_b93ad6c6.webp";
-const WHITE_LOGO = "/manus-storage/star-angels-logo-white_034071df.png";
-const DARK_LOGO = "/manus-storage/star-angels-logo-dark_9833f879.png";
-const FOUNDER_PORTRAIT = "/manus-storage/yared-kebede-founder-portrait_9e1d8bd1.webp";
+const HERO_IMAGE = "/images/star_angels_01_hero_635ad7d7.webp";
+const BRAND_INTRO_IMAGE = "/images/star_angels_02_brand_intro_11f0b72b.webp";
+const PAINTING_IMAGE = "/images/star_angels_03_painting_42a65dca.webp";
+const GLASS_IMAGE = "/images/star_angels_04_glass_6595aba1.webp";
+const INTERIOR_IMAGE = "/images/star_angels_05_interior_1f2067d8.webp";
+const CLEANING_IMAGE = "/images/star_angels_06_cleaning_669e53fa.webp";
+const RENOVATION_IMAGE = "/images/star_angels_07_renovation_c22e4e33.webp";
+const CONSULTANCY_IMAGE = "/images/star_angels_08_consultancy_60970b0a.webp";
+const ABOUT_IMAGE = "/images/star_angels_09_about_91b73d1f.webp";
+const WHY_IMAGE = "/images/star_angels_10_why_1279d685.webp";
+const PORTFOLIO_A = "/images/star_angels_16_portfolio_a_66e50b37.webp";
+const PORTFOLIO_B = "/images/star_angels_17_portfolio_b_830c0502.webp";
+const PORTFOLIO_C = "/images/star_angels_18_portfolio_c_b36b9eaa.webp";
+const TEAM_IMAGE = "/images/star_angels_19_team_d82cd949.webp";
+const CONTACT_IMAGE = "/images/star_angels_20_contact_e1d2d591.webp";
+const FOOTER_IMAGE = "/images/star_angels_21_footer_b93ad6c6.webp";
+const WHITE_LOGO = "/images/star-angels-logo-white_034071df.png";
+const DARK_LOGO = "/images/star-angels-logo-dark_9833f879.png";
+const FOUNDER_PORTRAIT = "/images/yared-kebede-founder-portrait_9e1d8bd1.webp";
+const HIBIST_PORTRAIT = "/images/hibist.jpg";
+const BIRHANU_PORTRAIT = "/images/birhanu.jpg";
 
 const services = [
   {
@@ -102,12 +104,13 @@ const process = [
 const projects = ["La'Gahare", "Eagle Hills", "East African Holding", "Piassa", "PPP Project", "Tor-Hailoch", "Anbessa"];
 
 const team = [
-  ["YK", "Yared Kebede", "General Manager"],
-  ["HK", "Hibst Kebede", "Vice Manager"],
-  ["HE", "Henok Kebede", "Auditor"],
-  ["BA", "Birhanu Abate", "Quality Manager"],
-  ["MK", "Meskerem Kebede", "Marketing Manager"],
-  ["MY", "Meron Yeshiwond", "Architect"],
+  ["YK", "Yared Kebede", "General Manager", FOUNDER_PORTRAIT],
+  ["HK", "Hibist Kebede", "Vice Manager", HIBIST_PORTRAIT],
+  ["HE", "Henok Kebede", "Auditor", ""],
+  ["BA", "Birhanu Abate", "Quality Manager", BIRHANU_PORTRAIT],
+  ["MK", "Meskerem Kebede", "Marketing Manager", ""],
+  ["MY", "Meron Yeshiwond", "Architect", ""],
+  ["DE", "Dawit Eshetu", "Construction Manager", ""],
 ];
 
 const faqs = [
@@ -136,10 +139,10 @@ const primaryNavItems = [
 const footerNavItems = [...primaryNavItems, ["Founder", "/founder"], ["Approach", "/approach"], ["Team", "/team"], ["FAQ", "/faq"]];
 const mobileNavItems = [["Home", "#top"], ["About", "/about"], ["Services", "/services"], ["Work", "/work"], ["Gallery", "/gallery"], ["Procurement", "/procurement"], ["Contact", "/contact"]];
 const featuredPhotos = [
-  ["Site glazing", "/manus-storage/featured-glazing-team_e57a5f51.png", "Glazing installation team on site"],
-  ["Field crew", "/manus-storage/featured-site-team_1ae609c3.jpg", "Star Angels team on a live site"],
-  ["Structural works", "/manus-storage/featured-structure-crew_ca5b8e7f.jpg", "Crew at structural work"],
-  ["Field setup", "/manus-storage/featured-ladder-crew_042ff7fb.jpg", "Star Angels crew preparing work on site"],
+  ["Site access", "/images/CamScanner 23-01-2026 15.41_39fff258.jpg", "Star Angels crew on facade access work"],
+  ["Site team", "/images/20260506_121229_4d364c8e.jpg", "Star Angels site team on a live project"],
+  ["Workforce access", "/images/20260724_153509_5860a770.jpg", "Star Angels workforce on facade access equipment"],
+  ["Crew on site", "/images/Snapchat-1536394265_8f9c3363.jpg", "Star Angels crew on site"],
 ];
 
 function Reveal({ children, className = "", delay = 0, y = 24 }: { children: React.ReactNode; className?: string; delay?: number; y?: number }) {
@@ -219,6 +222,24 @@ function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    });
+    document.head.appendChild(script);
+    return () => {
+      document.head.removeChild(script);
+    };
   }, []);
 
   const goTo = (id: string) => {
@@ -429,7 +450,7 @@ function Home() {
             <SectionMarker number="09" label="LEADERSHIP" />
             <div className="people__heading"><Reveal><h2 id="people-heading">The team that<br /><em>holds the line.</em></h2></Reveal><Reveal delay={0.1}><p>Leadership, quality, audit, and architecture in one finishing-focused team.</p></Reveal></div>
             <div className="team-grid">
-              {team.map(([initials, name, role], index) => <Reveal key={name} delay={index * 0.05} className="person-card">{index === 0 ? <img src={FOUNDER_PORTRAIT} alt="Yared Kebede, General Manager of Star Angels" loading="lazy" /> : <div className="person-card__placeholder person-card__placeholder--dossier" aria-hidden="true"><span>SA</span><i /></div>}<div className="person-card__veil" /><div className="person-card__info"><span>{role}</span><h3>{name}</h3></div></Reveal>)}
+              {team.map(([initials, name, role, image], index) => <Reveal key={name} delay={index * 0.05} className="person-card">{image ? <img src={image} alt={`${name}, ${role} of Star Angels`} loading="lazy" /> : <div className="person-card__placeholder person-card__placeholder--dossier" aria-hidden="true"><span>SA</span><i /></div>}<div className="person-card__veil" /><div className="person-card__info"><span>{role}</span><h3>{name}</h3></div></Reveal>)}
             </div>
           </div>
         </section>

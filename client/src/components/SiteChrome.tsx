@@ -6,8 +6,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, Phone, Sparkles, X } from "lucide-react";
 import { ReactNode, useEffect, useState } from "react";
 
-const WHITE_LOGO = "/manus-storage/star-angels-logo-white_034071df.png";
-const DARK_LOGO = "/manus-storage/star-angels-logo-dark_9833f879.png";
+const WHITE_LOGO = "/images/star-angels-logo-white_034071df.png";
+const DARK_LOGO = "/images/star-angels-logo-dark_9833f879.png";
 
 const pageLinks = [
   ["Home", "/"],
@@ -109,17 +109,25 @@ function Footer() {
   return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div></div><div className="page-width footer__bottom"><span>Construction Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
 }
 
+function normalizedPath(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+}
+
 export function PageShell({ children }: { children: ReactNode }) {
-  const currentPage = typeof window !== "undefined" ? pageNumbers[window.location.pathname] ?? "00" : "00";
+  const currentPage = typeof window !== "undefined" ? pageNumbers[normalizedPath(window.location.pathname)] ?? "00" : "00";
   useEffect(() => {
-    const path = window.location.pathname;
+    const path = normalizedPath(window.location.pathname);
     const meta = pageMeta[path];
     if (!meta) return;
     document.title = meta.title;
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute("content", meta.description);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    canonical?.setAttribute("href", `${window.location.origin}${path}`);
+    const url = `${window.location.origin}${path}`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", meta.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", meta.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", meta.description);
   }, []);
   return <div id="top" className="site-shell inner-page"><PageNav /><aside className="index-rail" aria-label="Page index"><span className="index-rail__brand">SA / {currentPage}</span><div className="index-rail__line" /><span className="index-rail__vertical">CONSTRUCTION FINISHING · ADDIS ABABA</span><span className="index-rail__coordinate">08°59' N / 38°45' E</span></aside><main>{children}</main><Footer /><a className="whatsapp-float" href="https://wa.me/251913790984" target="_blank" rel="noreferrer" aria-label="Chat with Star Angels on WhatsApp"><Sparkles size={20} /><span>WhatsApp</span></a></div>;
 }
