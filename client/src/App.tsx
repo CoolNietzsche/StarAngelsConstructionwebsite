@@ -20,6 +20,7 @@ const FounderPage = lazy(() => import("./pages/InnerPages").then((m) => ({ defau
 const ServicesPage = lazy(() => import("./pages/InnerPages").then((m) => ({ default: m.ServicesPage })));
 const ApproachPage = lazy(() => import("./pages/InnerPages").then((m) => ({ default: m.ApproachPage })));
 const WorkPage = lazy(() => import("./pages/InnerPages").then((m) => ({ default: m.WorkPage })));
+const ProjectCaseStudyPage = lazy(() => import("./pages/ProjectCaseStudy").then((m) => ({ default: m.ProjectCaseStudyPage })));
 const GalleryPage = lazy(() => import("./pages/InnerPages").then((m) => ({ default: m.GalleryPage })));
 const ProcurementPage = lazy(() => import("./pages/InnerPages").then((m) => ({ default: m.ProcurementPage })));
 const TeamPage = lazy(() => import("./pages/InnerPages").then((m) => ({ default: m.TeamPage })));
@@ -36,6 +37,7 @@ function Router() {
         <Route path="/services" component={ServicesPage} />
         <Route path="/approach" component={ApproachPage} />
         <Route path="/work" component={WorkPage} />
+        <Route path="/work/:slug" component={ProjectCaseStudyPage} />
         <Route path="/gallery" component={GalleryPage} />
         <Route path="/procurement" component={ProcurementPage} />
         <Route path="/team" component={TeamPage} />

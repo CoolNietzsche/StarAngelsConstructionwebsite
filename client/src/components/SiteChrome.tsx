@@ -3,7 +3,7 @@
  * Keep page numbers, coordinate labels, ember markers, and asymmetric composition.
  */
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Menu, Phone, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Menu, Phone, Sparkles, X } from "lucide-react";
 import { ReactNode, useEffect, useState } from "react";
 
 const WHITE_LOGO = "/images/star-angels-logo-white_034071df.png";
@@ -106,7 +106,7 @@ export function PageCTA({ title = "Bring us the building — from the ground up,
 }
 
 function Footer() {
-  return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div></div><div className="page-width footer__bottom"><span>Construction &amp; Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
+  return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid footer__grid--four"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div><div><span className="footer__label">FOLLOW</span><a href="https://www.facebook.com/profile.php?id=61594033653971" target="_blank" rel="noreferrer">Facebook <Facebook size={14} /></a><a href="https://www.instagram.com/starangelsconstruction" target="_blank" rel="noreferrer">Instagram <Instagram size={14} /></a></div></div><div className="page-width footer__bottom"><span>Construction &amp; Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
 }
 
 function normalizedPath(pathname: string): string {

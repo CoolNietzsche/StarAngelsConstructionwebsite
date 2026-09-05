@@ -129,3 +129,23 @@ Full plan published as an artifact: positioning pivot, hero-image options, and a
 - [x] Rewrote every other "finishing-only" spot found in the audit: intro section, About story (Home + About page), Vision/Mission, Founder page, Services page intro, Team page intro, Procurement, Contact, and the footer (both Home.tsx's own footer and the shared SiteChrome.tsx footer used by inner pages).
 - [x] Updated per-page meta descriptions/titles in SiteChrome.tsx's `pageMeta` to reflect the new service list and positioning.
 - [x] Verified and deployed to staging; confirmed via `curl` that the new copy is present in the static prerendered HTML, not just client-rendered.
+
+## Project case study pages
+
+- [x] Built a reusable case-study template (`client/src/pages/ProjectCaseStudy.tsx`), route `/work/:slug`, wired to matching cards on the Work page via `caseStudySlugs`.
+- [x] Fixed real bugs found during review: removed the sample-content banner (was overlapping the nav), fixed a pre-existing mobile CSS cascade bug in `.facts-band__grid--three` that also affected the About page's "By the Numbers" section, replaced the borrowed `.about-values__grid` (broke on mobile via an inline style override) with a dedicated `.case-study-story` layout with icons, ghost numbers, and hover treatment, and made sure every section is wrapped in `Reveal` for scroll animation.
+- [x] Extracted and matched real client documentation from `/root/sacodebase/testimonial materials/`:
+  - **Anbessa Project** and **Piassa** — both real, backed by a Letter of Recommendation from National Premix Construction PLC (Ref NP/COL-56/26, dated 06/04/2026): External Putty & Paint scope, Anbessa 2B+G+12 (Block 2) + Piassa 70/30 Corridor (Blocks A & C), combined contract value ETB 4,046,729.14. Both live with real facts, a real quote (Mikiyas Bezabeh, Acting CEO), and cross-linked to each other.
+  - **Eagle Hills Project** remains placeholder/sample content (no matching documentation found) — flagged via code comment only, not a visible banner, per instruction. Do not treat as real before the client confirms.
+- [x] Added 4 of the 5 additional documented projects as new named projects with their own real case study pages: Jemo Mall (GAF, 22-day wall renovation & painting), Jemo Gym & SPA (GAF, 14-day LED/electrical/gypsum), Tsega Condominium (G+4 mixed-use, Nifas Silk Lafto Woreda 15, external finishing/painting/electrical/facade lighting — English rendering of the original Amharic certificate), Tiyet Bet Project (OVID Construction, 3-block external painting in 1 month, subcontracted alongside Eagle Construction Finishing). All wired into both the Home page teaser grid and the dedicated Work page, with real facts/quotes/source citations.
+- [x] Fixed the underlying cause of two real layout bugs found along the way, not just patched: `.project-card`/`.project-detail-card` used hardcoded `nth-child` span overrides tuned for exactly 7 items (same failure class as the earlier team-grid bug) — converted both to clean uniform 4-column grids (2-col tablet/mobile) so they scale to any project count. Also fixed a "View case study" badge colliding with the location text on narrow mobile cards by moving it to the top-right corner.
+- [x] Added Grand Dima Hotel as a new named project with a real case study page (9-day painting/finishing engagement, thank-you letter Ref G/D/H/0059/17, dated 27/12/2024 E.C., English rendering of the original Amharic letter). All 5 documented-but-unmatched projects from the testimonial materials are now used — none left over.
+
+## Social profiles wired
+
+- [x] Facebook (facebook.com/profile.php?id=61594033653971) and Instagram (instagram.com/starangelsconstruction) added to: Home page footer, the shared SiteChrome footer (previously had no social section at all, used by every inner page), the GeneralContractor JSON-LD `sameAs` field, and `llms.txt`.
+- [x] Fixed a shared-CSS-class conflict this surfaced: Home.tsx's own footer and SiteChrome's shared footer both use `.footer__grid`, but now need 3 vs. 4 columns respectively — added a `.footer__grid--four` modifier scoped to SiteChrome's footer instead of changing the shared base class.
+
+## Client-facing summary document
+
+- [x] Wrote and delivered `Website-Implementation-Summary.docx`: site structure (11 pages + 8 case studies), what still needs photos/confirmed facts (4 team member photos, 4 unmatched projects, Procurement documentation), SEO/AEO work completed, and what's left for the best possible setup (GBP, directories, Search Console, more case studies).

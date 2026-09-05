@@ -11,9 +11,9 @@ import {
   ChevronDown,
   ChevronRight,
   Clock3,
+  Facebook,
   FileCheck2,
   Instagram,
-  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -120,7 +120,7 @@ const process = [
   ["05", "Quality Check & Handover", "Final inspection against the original scope before sign-off."],
 ];
 
-const projects = ["La'Gahare", "Eagle Hills", "East African Holding", "Piassa", "PPP Project", "Tor-Hailoch", "Anbessa"];
+const projects = ["La'Gahare", "Eagle Hills", "East African Holding", "Piassa", "PPP Project", "Tor-Hailoch", "Anbessa", "Jemo Mall", "Jemo Gym & SPA", "Tsega Condominium", "Tiyet Bet", "Grand Dima Hotel"];
 
 const team = [
   ["YK", "Yared Kebede", "General Manager", FOUNDER_PORTRAIT],
@@ -445,7 +445,7 @@ function Home() {
             <div className="work__heading"><Reveal><h2 id="work-heading">Names worth<br /><span>looking up.</span></h2></Reveal><Reveal delay={0.12}><p>Selected projects and places associated with Star Angels. Case study details and project photography are being prepared.</p></Reveal></div>
             <div className="project-grid">
               {projects.map((project, index) => (
-                <Reveal key={project} delay={index * 0.04} className={`project-card project-card--${(index % 3) + 1}`}>
+                <Reveal key={project} delay={index * 0.04} className="project-card">
                   {index < 3 ? <img src={index === 0 ? PORTFOLIO_A : index === 1 ? PORTFOLIO_B : PORTFOLIO_C} alt={`${project} project placeholder imagery`} loading="lazy" /> : <div className="project-card__placeholder"><Ruler size={20} /><span>Project photography<br />coming soon</span></div>}
                   <div className="project-card__veil" /><div className="project-card__meta"><span>0{index + 1} / PROJECT</span><MoveUpRight size={18} /></div><h3>{project}</h3><p>Case study and project details coming soon.</p>
                 </Reveal>
@@ -501,7 +501,7 @@ function Home() {
         </section>
       </main>
 
-      <footer className="site-footer section-dark"><div className="footer__image" aria-hidden="true"><img src={FOOTER_IMAGE} alt="" /></div><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{footerNavItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">FOLLOW</span><a href="#contact">Instagram <Instagram size={14} /></a><a href="#contact">LinkedIn <Linkedin size={14} /></a><span>Social links to be added</span></div></div><div className="page-width footer__bottom"><span>© Star Angels — Construction &amp; Finishing, Addis Ababa. Founded 2016.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>
+      <footer className="site-footer section-dark"><div className="footer__image" aria-hidden="true"><img src={FOOTER_IMAGE} alt="" /></div><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{footerNavItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">FOLLOW</span><a href="https://www.facebook.com/profile.php?id=61594033653971" target="_blank" rel="noreferrer">Facebook <Facebook size={14} /></a><a href="https://www.instagram.com/starangelsconstruction" target="_blank" rel="noreferrer">Instagram <Instagram size={14} /></a></div></div><div className="page-width footer__bottom"><span>© Star Angels — Construction &amp; Finishing, Addis Ababa. Founded 2016.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>
       <a className="whatsapp-float" href="https://wa.me/251913790984" target="_blank" rel="noreferrer" aria-label="Chat with Star Angels on WhatsApp"><Sparkles size={20} /><span>WhatsApp</span></a>
     </div>
   );
