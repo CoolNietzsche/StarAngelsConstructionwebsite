@@ -52,6 +52,7 @@ const DARK_LOGO = "/images/star-angels-logo-dark_9833f879.png";
 const FOUNDER_PORTRAIT = "/images/yared-kebede-founder-portrait_9e1d8bd1.webp";
 const HIBIST_PORTRAIT = "/images/hibist.jpg";
 const BIRHANU_PORTRAIT = "/images/birhanu.jpg";
+const TAMRAT_PORTRAIT = "/images/tamrat.jpg";
 
 const services = [
   {
@@ -123,13 +124,14 @@ const process = [
 const projects = ["La'Gahare", "Eagle Hills", "East African Holding", "Piassa", "PPP Project", "Tor-Hailoch", "Anbessa", "Jemo Mall", "Jemo Gym & SPA", "Tsega Condominium", "Tiyet Bet", "Grand Dima Hotel"];
 
 const team = [
-  ["YK", "Yared Kebede", "General Manager", FOUNDER_PORTRAIT],
-  ["HK", "Hibist Kebede", "Vice Manager", HIBIST_PORTRAIT],
+  ["YK", "Yared Kebede", "CEO & Co-Founder", FOUNDER_PORTRAIT],
+  ["HK", "Hibist Kebede", "VP & Co-Founder", HIBIST_PORTRAIT],
   ["HE", "Henok Kebede", "Auditor", ""],
   ["BA", "Birhanu Abate", "Quality Manager", BIRHANU_PORTRAIT],
   ["MK", "Meskerem Kebede", "Marketing Manager", ""],
   ["MY", "Meron Yeshiwond", "Architect", ""],
   ["DE", "Dawit Eshetu", "Construction Manager", ""],
+  ["TD", "Tamrat Dibaba", "Foreman", TAMRAT_PORTRAIT],
 ];
 
 const faqs = [
@@ -272,7 +274,7 @@ function Home() {
     const data = new FormData(form);
     const subject = encodeURIComponent(`Star Angels quote request — ${data.get("service") || "General inquiry"}`);
     const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone")}\nService: ${data.get("service")}\n\n${data.get("message")}`);
-    window.location.href = `mailto:starangelsconstructionplc@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@starangelsconstruction.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -301,7 +303,7 @@ function Home() {
               {mobileNavItems.map(([label, href], index) => (
                 <a className="mobile-nav__link" key={href} href={href} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}<ArrowUpRight size={16} /></a>
               ))}
-              <a className="mobile-nav__call" href="tel:+251913790984"><Phone size={16} /> Call the General Manager</a>
+              <a className="mobile-nav__call" href="tel:+251913790984"><Phone size={16} /> Call the CEO</a>
             </motion.div>
           )}
         </AnimatePresence>
@@ -421,7 +423,7 @@ function Home() {
               <p>Star Angels began in Addis Ababa in 2016 with a simple idea: buildings should be built and finished with the same precision, from the foundation to the last coat of paint. What started as a local contracting outfit has grown into a specialist team trusted with structural, glazing, and facade work on some of the city's most visible buildings.</p>
               <p>Founder <strong>Yared Kebede</strong> built the company on the belief that a building is only as good as the hands that construct and finish it. Star Angels self-performs both: structural work like foundations, reinforcement, and concrete, and the finishing work — paint, glass, facade — that people actually see and touch.</p>
               <p>Today, Star Angels combines structural know-how with the technical rigor high-rise finishing demands: reinforced concrete work, rope access, precision glazing, and finishing systems built to last through Addis Ababa's climate and construction pace.</p>
-              <div className="story__signature"><span>Yared Kebede</span><small>General Manager</small></div>
+              <div className="story__signature"><span>Yared Kebede</span><small>CEO & Co-Founder</small></div>
             </Reveal>
           </div>
         </section>
@@ -457,7 +459,7 @@ function Home() {
         <section className="procurement section-ember" id="procurement" aria-labelledby="procurement-heading">
           <div className="page-width procurement__layout">
             <SectionMarker number="09" label="FOR EVALUATORS" />
-            <Reveal className="procurement__heading"><p className="kicker">Document-ready by design.</p><h2 id="procurement-heading">Built for<br /><span>Procurement Review.</span></h2><p>Star Angels regularly participates in tender processes for construction and finishing work; this section gives procurement and evaluation teams what they need quickly.</p><a className="btn btn--dark" href="mailto:starangelsconstructionplc@gmail.com?subject=Procurement%20document%20request">Request documents <ArrowUpRight size={16} /></a></Reveal>
+            <Reveal className="procurement__heading"><p className="kicker">Document-ready by design.</p><h2 id="procurement-heading">Built for<br /><span>Procurement Review.</span></h2><p>Star Angels regularly participates in tender processes for construction and finishing work; this section gives procurement and evaluation teams what they need quickly.</p><a className="btn btn--dark" href="mailto:info@starangelsconstruction.com?subject=Procurement%20document%20request">Request documents <ArrowUpRight size={16} /></a></Reveal>
             <div className="credential-list">
               {[
                 ["01", "Business registration / trade license number", "Available on request"],
@@ -488,7 +490,7 @@ function Home() {
         </section>
 
         <section className="testimonials section-dark" aria-labelledby="testimonials-heading">
-          <div className="page-width testimonials__layout"><SectionMarker number="11" label="REFERENCES" light /><Reveal><p className="kicker kicker--light">Proof should come from the people who have seen the work.</p><h2 id="testimonials-heading">Client<br /><span>testimonials.</span></h2><a className="text-link text-link--light" href="mailto:starangelsconstructionplc@gmail.com?subject=Reference%20request">Request references <ArrowUpRight size={16} /></a></Reveal><div className="quote-slots">{testimonials.map(([quote, name, title], index) => <div key={name}><span className="quote-slots__index">0{index + 1}</span><blockquote>“{quote}”</blockquote><cite><strong>{name}</strong><small>{title}</small></cite></div>)}</div></div>
+          <div className="page-width testimonials__layout"><SectionMarker number="11" label="REFERENCES" light /><Reveal><p className="kicker kicker--light">Proof should come from the people who have seen the work.</p><h2 id="testimonials-heading">Client<br /><span>testimonials.</span></h2><a className="text-link text-link--light" href="mailto:info@starangelsconstruction.com?subject=Reference%20request">Request references <ArrowUpRight size={16} /></a></Reveal><div className="quote-slots">{testimonials.map(([quote, name, title], index) => <div key={name}><span className="quote-slots__index">0{index + 1}</span><blockquote>“{quote}”</blockquote><cite><strong>{name}</strong><small>{title}</small></cite></div>)}</div></div>
         </section>
 
         <section className="faq section-mineral" aria-labelledby="faq-heading">
@@ -497,11 +499,11 @@ function Home() {
 
         <section className="contact section-mineral" id="contact" aria-labelledby="contact-heading">
           <div className="contact__backdrop"><img src={CONTACT_IMAGE} alt="" loading="lazy" /></div>
-          <div className="page-width contact__layout"><SectionMarker number="13" label="START A CONVERSATION" /><Reveal className="contact__heading"><p className="kicker">Bring us the building — from the ground up, or the finish alone.</p><h2 id="contact-heading">Ready to Elevate<br />Your Project?</h2><p>Let's collaborate to create something extraordinary.</p><div className="contact__direct"><a href="tel:+251913790984"><Phone size={16} /> +251 913 790 984</a><a href="https://wa.me/251913790984" target="_blank" rel="noreferrer"><Sparkles size={16} /> WhatsApp</a><a href="mailto:starangelsconstructionplc@gmail.com"><Mail size={16} /> Email us</a></div></Reveal><div className="contact__form-wrap"><form className="contact-form" onSubmit={handleSubmit}><div className="form-row"><label>Name<input required name="name" type="text" placeholder="Your name" /></label><label>Email<input required name="email" type="email" placeholder="you@company.com" /></label></div><div className="form-row"><label>Phone<input name="phone" type="tel" placeholder="+251 ..." /></label><label>Service needed<select required name="service" defaultValue=""><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.index}>{service.title}</option>)}</select></label></div><label>Message<textarea required name="message" rows={4} placeholder="Tell us what your building needs." /></label><button className="btn btn--dark btn--wide" type="submit">Send quote request <ArrowUpRight size={16} /></button>{submitted && <p className="form-success" role="status"><Check size={16} /> Your email draft is ready to send.</p>}</form></div><div className="contact__map"><iframe title="Star Angels location on Bole Road, Addis Ababa" src="https://www.google.com/maps?q=Bole+Road,+Addis+Ababa,+Ethiopia&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
+          <div className="page-width contact__layout"><SectionMarker number="13" label="START A CONVERSATION" /><Reveal className="contact__heading"><p className="kicker">Bring us the building — from the ground up, or the finish alone.</p><h2 id="contact-heading">Ready to Elevate<br />Your Project?</h2><p>Let's collaborate to create something extraordinary.</p><div className="contact__direct"><a href="tel:+251913790984"><Phone size={16} /> +251 913 790 984</a><a href="https://wa.me/251913790984" target="_blank" rel="noreferrer"><Sparkles size={16} /> WhatsApp</a><a href="mailto:info@starangelsconstruction.com"><Mail size={16} /> Email us</a></div></Reveal><div className="contact__form-wrap"><form className="contact-form" onSubmit={handleSubmit}><div className="form-row"><label>Name<input required name="name" type="text" placeholder="Your name" /></label><label>Email<input required name="email" type="email" placeholder="you@company.com" /></label></div><div className="form-row"><label>Phone<input name="phone" type="tel" placeholder="+251 ..." /></label><label>Service needed<select required name="service" defaultValue=""><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.index}>{service.title}</option>)}</select></label></div><label>Message<textarea required name="message" rows={4} placeholder="Tell us what your building needs." /></label><button className="btn btn--dark btn--wide" type="submit">Send quote request <ArrowUpRight size={16} /></button>{submitted && <p className="form-success" role="status"><Check size={16} /> Your email draft is ready to send.</p>}</form></div><div className="contact__map"><iframe title="Star Angels location on Bole Road, Addis Ababa" src="https://www.google.com/maps?q=Bole+Road,+Addis+Ababa,+Ethiopia&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div>
         </section>
       </main>
 
-      <footer className="site-footer section-dark"><div className="footer__image" aria-hidden="true"><img src={FOOTER_IMAGE} alt="" /></div><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{footerNavItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">FOLLOW</span><a href="https://www.facebook.com/profile.php?id=61594033653971" target="_blank" rel="noreferrer">Facebook <Facebook size={14} /></a><a href="https://www.instagram.com/starangelsconstruction" target="_blank" rel="noreferrer">Instagram <Instagram size={14} /></a></div></div><div className="page-width footer__bottom"><span>© Star Angels — Construction &amp; Finishing, Addis Ababa. Founded 2016.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>
+      <footer className="site-footer section-dark"><div className="footer__image" aria-hidden="true"><img src={FOOTER_IMAGE} alt="" /></div><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid"><div><span className="footer__label">NAVIGATE</span>{footerNavItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:info@starangelsconstruction.com">info@starangelsconstruction.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">FOLLOW</span><a href="https://www.facebook.com/profile.php?id=61594033653971" target="_blank" rel="noreferrer">Facebook <Facebook size={14} /></a><a href="https://www.instagram.com/starangelsconstruction" target="_blank" rel="noreferrer">Instagram <Instagram size={14} /></a></div></div><div className="page-width footer__bottom"><span>© Star Angels — Construction &amp; Finishing, Addis Ababa. Founded 2016.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>
       <a className="whatsapp-float" href="https://wa.me/251913790984" target="_blank" rel="noreferrer" aria-label="Chat with Star Angels on WhatsApp"><Sparkles size={20} /><span>WhatsApp</span></a>
     </div>
   );

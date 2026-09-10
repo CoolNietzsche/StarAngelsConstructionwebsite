@@ -1,9 +1,7 @@
 /*
- * caseStudies["eagle-hills"] is unverified placeholder content for layout
- * preview only (isSample: true) — no client documentation backs it, so it
- * must not be promoted to production without real facts. Every other entry
- * here is backed by a real letter or certificate in "testimonial materials"
- * (see todo.md for the full source list and reference numbers).
+ * Every entry here is backed by a real letter or certificate in
+ * "testimonial materials" (see todo.md for the full source list and
+ * reference numbers).
  */
 import { CheckCircle2, Search, Wrench } from "lucide-react";
 import { PageCTA, PageHeader, PageMarker, PageShell, Reveal } from "@/components/SiteChrome";
@@ -28,49 +26,6 @@ const caseStudies: Record<
     relatedName?: string;
   }
 > = {
-  "eagle-hills": {
-    isSample: true,
-    name: "Eagle Hills Project",
-    eyebrow: "Case Study",
-    heroImage: "/images/20260506_153901_10cb2b21.jpg",
-    heroAlt: "Eagle Hills tower exterior, Addis Ababa",
-    intro: "A high-rise engagement covering structural work and full exterior finishing, from reinforced concrete to the finished glass facade.",
-    facts: [
-      ["Client", "Eagle Hills"],
-      ["Location", "Addis Ababa, Ethiopia"],
-      ["Project type", "High-Rise, Mixed-Use"],
-      ["Scope", "Structural Construction, Glass, Painting"],
-      ["Timeline", "14-Month Engagement"],
-      ["Scale", "22 Stories"],
-    ],
-    story: [
-      [
-        "The Challenge",
-        "The tower needed structural work and exterior finishing carried out in sequence without slowing the overall build schedule, on a site with limited street-level access and an occupied neighboring building.",
-      ],
-      [
-        "The Approach",
-        "Star Angels ran structural and civil work, reinforcement, formwork, and concrete, floor by floor, then followed directly behind with rope-access glazing and painting crews as each level reached finishing readiness, keeping structure and finish moving in parallel instead of in sequence.",
-      ],
-      [
-        "The Outcome",
-        "The building was handed over on schedule, with the facade and structural scope signed off in the same inspection pass and no disruption reported by the neighboring occupied building.",
-      ],
-    ],
-    gallery: [
-      ["Tower exterior", "/images/20260425_171520_df787677.jpg"],
-      ["Site team", "/images/20260506_121229_4d364c8e.jpg"],
-      ["Reinforcement grid", "/images/20260822_102637_bdaef13a.jpg"],
-      ["Facade access", "/images/20260314_130701_aab6853d.jpg"],
-      ["Building exterior", "/images/20251215_174336_fbe0e42b.jpg"],
-      ["Construction site", "/images/20260822_112021_a467467b.jpg"],
-    ],
-    quote: {
-      text: "Sample quote shown for layout only. Replace with a real client testimonial once confirmed.",
-      name: "Client name pending",
-      title: "Title pending, Eagle Hills",
-    },
-  },
   anbessa: {
     isSample: false,
     name: "Anbessa Project",
@@ -216,7 +171,7 @@ const caseStudies: Record<
       ],
       [
         "The Approach",
-        "Star Angels provided the professional labor and materials for the electrical and LED installation alongside the wall finishing and gypsum work, with management led by General Manager Yared Kebede maintaining direct communication throughout.",
+        "Star Angels provided the professional labor and materials for the electrical and LED installation alongside the wall finishing and gypsum work, with management led by CEO & Co-Founder Yared Kebede maintaining direct communication throughout.",
       ],
       [
         "The Outcome",

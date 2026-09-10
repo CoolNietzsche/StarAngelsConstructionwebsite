@@ -41,7 +41,7 @@ const pageNumbers: Record<string, string> = {
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   "/about": { title: "About Star Angels | Construction & Finishing in Addis Ababa", description: "Learn about Star Angels Construction PLC, founded in Addis Ababa in 2016 and focused on high-rise construction and finishing." },
-  "/founder": { title: "About the Founder | Star Angels", description: "Meet Yared Kebede, General Manager and founder of Star Angels Construction PLC." },
+  "/founder": { title: "About the Founder | Star Angels", description: "Meet Yared Kebede, CEO and Co-Founder of Star Angels Construction PLC." },
   "/services": { title: "Services | Star Angels Construction & Finishing", description: "Explore Star Angels specialist services: structural and civil construction, high-rise painting, glass solutions, building decoration, facade and structural maintenance, facade renovation, and consultancy." },
   "/approach": { title: "How We Work | Star Angels", description: "See how Star Angels scopes, plans, accesses, executes, and hands over construction and finishing work." },
   "/work": { title: "Selected Work | Star Angels", description: "Review selected project names associated with Star Angels Construction PLC in Addis Ababa." },
@@ -49,7 +49,7 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   "/procurement": { title: "Procurement Review | Star Angels", description: "Tender-ready information and documentation placeholders for procurement and evaluation teams." },
   "/team": { title: "Leadership Team | Star Angels", description: "Meet the Star Angels leadership team across management, quality, audit, marketing, and architecture." },
   "/faq": { title: "FAQ | Star Angels Construction & Finishing", description: "Answers for owners, developers, property managers, architects, and procurement teams considering Star Angels." },
-  "/contact": { title: "Contact Star Angels | Addis Ababa", description: "Request a quote, call the General Manager, message WhatsApp, or find Star Angels on Bole Road in Addis Ababa." },
+  "/contact": { title: "Contact Star Angels | Addis Ababa", description: "Request a quote, call the CEO, message WhatsApp, or find Star Angels on Bole Road in Addis Ababa." },
 };
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -83,7 +83,7 @@ function PageNav() {
           <button className="nav-menu" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </div>
-      {menuOpen && <div className="mobile-nav mobile-nav--inner">{pageLinks.map(([label, href], index) => <a key={href} href={href} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}<ArrowUpRight size={16} /></a>)}<a className="mobile-nav__call" href="tel:+251913790984"><Phone size={16} /> Call the General Manager</a></div>}
+      {menuOpen && <div className="mobile-nav mobile-nav--inner">{pageLinks.map(([label, href], index) => <a key={href} href={href} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}<ArrowUpRight size={16} /></a>)}<a className="mobile-nav__call" href="tel:+251913790984"><Phone size={16} /> Call the CEO</a></div>}
     </header>
   );
 }
@@ -106,7 +106,7 @@ export function PageCTA({ title = "Bring us the building — from the ground up,
 }
 
 function Footer() {
-  return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid footer__grid--four"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:starangelsconstructionplc@gmail.com">starangelsconstructionplc@gmail.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div><div><span className="footer__label">FOLLOW</span><a href="https://www.facebook.com/profile.php?id=61594033653971" target="_blank" rel="noreferrer">Facebook <Facebook size={14} /></a><a href="https://www.instagram.com/starangelsconstruction" target="_blank" rel="noreferrer">Instagram <Instagram size={14} /></a></div></div><div className="page-width footer__bottom"><span>Construction &amp; Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
+  return <footer className="site-footer section-dark"><div className="page-width footer__top"><Logo light /><p>Construction and finishing for the buildings people look up to.</p><a className="footer__up" href="#top" aria-label="Back to top"><ArrowUpRight size={18} /></a></div><div className="page-width footer__grid footer__grid--four"><div><span className="footer__label">NAVIGATE</span>{[...pageLinks, ...secondaryLinks].map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><span className="footer__label">CONTACT</span><a href="tel:+251913790984">+251 913 790 984</a><a href="tel:+251924451560">+251 924 451 560</a><a href="mailto:info@starangelsconstruction.com">info@starangelsconstruction.com</a><span>Bole Road, Addis Ababa, Ethiopia</span></div><div><span className="footer__label">PROCUREMENT</span><a href="/procurement">Review credentials</a><a href="/work">View project names</a><span>© Star Angels — Founded 2016.</span></div><div><span className="footer__label">FOLLOW</span><a href="https://www.facebook.com/profile.php?id=61594033653971" target="_blank" rel="noreferrer">Facebook <Facebook size={14} /></a><a href="https://www.instagram.com/starangelsconstruction" target="_blank" rel="noreferrer">Instagram <Instagram size={14} /></a></div></div><div className="page-width footer__bottom"><span>Construction &amp; Finishing, Addis Ababa.</span><span>Legal name: Star Angels Construction PLC</span></div></footer>;
 }
 
 function normalizedPath(pathname: string): string {
