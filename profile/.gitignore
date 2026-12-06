@@ -1,0 +1,6 @@
+# original photos (large; see README)
+source/
+# print PDF is ~40 MB: rebuild locally with `node profile/scripts/build.mjs`
+output/profile-print.pdf
+# full-size PNG previews (JPEG previews are committed)
+output/previews/*.png

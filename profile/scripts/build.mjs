@@ -6,9 +6,10 @@
 // For each document this writes, in profile/output/:
 //   <name>-print.pdf     A4 + 3 mm bleed on every side, for the printer
 //   <name>-digital.pdf   A4 trim size, for email and tender uploads
+//                        (uses the lighter assets/photos-web image set)
 //   previews/<name>-NN.png  one image per page (trim size) for review
 import { createRequire } from "node:module";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -26,8 +27,17 @@ const DOCS = {
 
 const mm = (n) => `${n}mm`;
 
-async function load(browser, file, trim) {
+async function load(browser, file, trim, web = false) {
   const page = await browser.newPage({ deviceScaleFactor: Number(process.env.SCALE || 1.5) });
+  if (web) {
+    // swap print-resolution photos for the web set, file by file
+    await page.route(/\/assets\/photos\/[^/]+$/, (route) => {
+      const url = new URL(route.request().url());
+      const swap = decodeURIComponent(url.pathname).replace("/assets/photos/", "/assets/photos-web/");
+      if (!existsSync(swap)) return route.continue();
+      return route.fulfill({ body: readFileSync(swap), contentType: "image/jpeg" });
+    });
+  }
   await page.goto(pathToFileURL(join(ROOT, file)).href, { waitUntil: "load" });
   await page.evaluate((t) => document.documentElement.classList.toggle("trim", t), trim);
   await page.evaluate(() => document.fonts.ready);
@@ -41,7 +51,7 @@ async function build(browser, name, doc) {
     : [["digital", doc.w, doc.h, true]];
 
   for (const [kind, w, h, trim] of sizes) {
-    const page = await load(browser, doc.src, trim);
+    const page = await load(browser, doc.src, trim, kind === "digital");
     await page.emulateMedia({ media: "print" });
     const file = join(OUT, `${name}-${kind}.pdf`);
     await page.pdf({ path: file, width: mm(w), height: mm(h), printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
@@ -49,12 +59,14 @@ async function build(browser, name, doc) {
     await page.close();
   }
 
-  const page = await load(browser, doc.src, true);
+  const page = await load(browser, doc.src, true, true);
   await page.emulateMedia({ media: "print" });
   const sheets = await page.$$(".sheet");
   for (const [i, sheet] of sheets.entries()) {
     const file = join(PREVIEWS, `${name}-${String(i + 1).padStart(2, "0")}.png`);
     await sheet.screenshot({ path: file });
+    // light JPEG thumbnail, used where a page is shown small (brand sheet)
+    await sheet.screenshot({ path: file.replace(/\.png$/, ".jpg"), type: "jpeg", quality: 78 });
   }
   console.log(`  previews ${sheets.length} page(s)  →  ${PREVIEWS}`);
   await page.close();

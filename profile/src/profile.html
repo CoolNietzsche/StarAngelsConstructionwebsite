@@ -2,207 +2,726 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Star Angels Construction PLC: Company Profile 2026 (sample pages)</title>
+<title>Star Angels Construction PLC: Company Profile 2026</title>
 <link rel="stylesheet" href="styles/print.css">
 <style>
-/* ======================= COVER ======================= */
-.cover .photo { position: absolute; inset: 0; }
-.cover .photo img { object-position: 50% 22%; }
-.cover__shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(14,17,20,.78) 0%, rgba(14,17,20,.18) 22%, rgba(14,17,20,0) 36%),
-    linear-gradient(0deg, rgba(14,17,20,1) 0%, rgba(14,17,20,.97) 30%, rgba(14,17,20,.55) 50%, rgba(14,17,20,0) 66%);
-}
-.cover__top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; }
-.cover__logo { width: 70mm; height: auto; }
-.cover__edition { text-align: right; color: var(--paper); }
-.cover__edition .num { display: block; font-size: 26pt; line-height: .9; margin-top: 1.4mm; }
-.cover__main { position: absolute; left: 0; right: 0; bottom: 30mm; color: var(--paper); }
-.cover__kicker { display: flex; align-items: center; gap: 2.6mm; margin-bottom: 7mm; color: rgba(244,241,235,.72); }
-.cover .d1 { font-size: 66pt; }
-.cover .d1 .muted-line { color: rgba(244,241,235,.58); }
-.cover__base {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: var(--gutter);
-  padding-top: 3.2mm; border-top: .25mm solid var(--rule-light);
-  color: rgba(244,241,235,.82); font-size: 7pt; line-height: 1.5;
-}
-.cover__base .label { color: var(--steel); margin-bottom: 1.2mm; }
-.cover__base > div:last-child { text-align: right; }
-.cover__coord {
-  position: absolute; right: calc(var(--bleed) + 6.5mm); top: 50%;
-  writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
-  color: rgba(244,241,235,.55); font-size: 5.6pt; letter-spacing: .26em;
-}
-.cover__coord::before { content: ""; display: inline-block; height: 10mm; border-left: .3mm solid var(--signal); margin-bottom: 3mm; vertical-align: middle; }
+/* Coordinates below are on the bleed canvas: trim edge = 3mm, live area starts at 21mm. */
 
-/* ======================= SERVICES ======================= */
-.services__head { margin-top: 9mm; align-items: end; }
-.services__head .d2 { grid-column: 1 / span 7; }
-.services__head .lead { grid-column: 8 / span 5; color: #2b3033; }
-.services__photos { margin-top: 9mm; height: 88mm; grid-template-rows: 100%; }
-.services__photos > figure { min-height: 0; }
-.services__photos > figure { display: flex; flex-direction: column; }
-.services__photos .photo { flex: 1; min-height: 0; }
-.services__photos > figure:nth-child(1) { grid-column: 1 / span 4; }
-.services__photos > figure:nth-child(2) { grid-column: 5 / span 5; }
-.services__photos > figure:nth-child(3) { grid-column: 10 / span 3; }
-.services__photos figure:nth-child(1) img { object-position: 50% 30%; }
-.services__photos figure:nth-child(2) img { object-position: 50% 55%; }
-.services__photos figure:nth-child(3) img { object-position: 40% 50%; }
-.services__list { margin-top: 9mm; row-gap: 0; }
-.svc { grid-column: span 6; display: grid; grid-template-columns: 11mm 1fr; padding: 3.4mm 0 3.8mm; border-top: .25mm solid var(--rule); }
-.svc__n { font-family: var(--display); font-weight: 600; font-size: 11pt; line-height: 1; color: var(--signal); }
-.svc h3 { margin-bottom: 1.2mm; }
-.svc p { color: #3c4246; font-size: 7.8pt; line-height: 1.5; max-width: 72mm; }
-.svc-note { grid-column: span 6; margin-top: 2.6mm; padding: 4.2mm 5mm 4.6mm; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 3mm; }
-.svc-note p { font-size: 7.8pt; line-height: 1.5; color: rgba(244,241,235,.86); }
-.svc-note .label { display: flex; align-items: center; gap: 2.4mm; color: var(--steel); }
+/* ---------- 01 cover ---------- */
+.cover__logo { position: absolute; top: 21mm; left: 21mm; width: 66mm; }
+.cover__meta { position: absolute; top: 22mm; right: 21mm; text-align: right; }
+.cover__meta .eyebrow { justify-content: flex-end; }
+.cover__year { display: block; margin-top: 2.4mm; font-family: var(--display); font-weight: 300; font-size: 22pt; line-height: 1; color: var(--ink); }
+.cover__title { position: absolute; left: 21mm; right: 21mm; top: 64mm; }
+.cover__title .hero { font-size: 50pt; }
+.cover__sub { position: absolute; left: 21mm; right: 21mm; top: 107mm; display: flex; justify-content: space-between; align-items: flex-end; }
+.cover__sub p { font-size: 7.6pt; line-height: 1.6; color: var(--concrete); }
+.cover__sub p b { color: var(--ink); font-weight: 600; }
+.cover__img { left: 0; right: 0; top: 124mm; bottom: 0; }
+.cover__img img { object-position: 50% 30%; }
+.cover__seam { position: absolute; left: 21mm; top: 124mm; width: 16mm; border-top: 1.1mm solid var(--red); }
 
-/* ======================= CASE STUDY ======================= */
-.case__hero { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--bleed) + 132mm); }
-.case__hero img { object-position: 50% 42%; }
-.case__hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,17,20,.92) 0%, rgba(14,17,20,.45) 38%, rgba(14,17,20,0) 62%), linear-gradient(180deg, rgba(14,17,20,.72), rgba(14,17,20,0) 24%); }
-.case__hero-top { position: absolute; top: calc(var(--bleed) + var(--m-top)); left: calc(var(--bleed) + var(--m-in)); right: calc(var(--bleed) + var(--m-out)); color: var(--paper); }
-.case__title { position: absolute; left: calc(var(--bleed) + var(--m-in)); right: calc(var(--bleed) + var(--m-out)); bottom: 9mm; color: var(--paper); }
-.case__title .label { display: flex; align-items: center; gap: 2.6mm; margin-bottom: 4mm; color: rgba(244,241,235,.75); }
-.case__title .d1 { font-size: 58pt; }
-.case__title p { margin-top: 4mm; max-width: 120mm; font-size: 9pt; line-height: 1.5; color: rgba(244,241,235,.82); }
+/* ---------- 02 contents ---------- */
+.contents__strip { top: 0; bottom: 0; right: 0; width: 71mm; }
+.contents__strip img { object-position: 30% 50%; }
+.contents__body { position: absolute; top: 21mm; left: 21mm; width: 110mm; bottom: 23mm; display: flex; flex-direction: column; }
+.contents__intro { margin-top: 12mm; }
+.toc { margin-top: auto; }
+.toc li { display: grid; grid-template-columns: 14mm 1fr auto; align-items: baseline; padding: 3.1mm 0 3.3mm; border-top: .25mm solid var(--rule); }
+.toc li:last-child { border-bottom: .25mm solid var(--rule); }
+.toc .n { font-family: var(--display); font-weight: 300; font-size: 15pt; line-height: 1; color: var(--concrete); }
+.toc .t { font-family: var(--display); font-weight: 500; font-size: 14pt; line-height: 1; text-transform: uppercase; color: var(--ink); letter-spacing: .01em; }
+.toc .p { font-size: 7pt; font-weight: 700; letter-spacing: .14em; color: var(--concrete); }
+.contents__credit { margin-top: 7mm; }
 
-.case__body { position: absolute; top: calc(var(--bleed) + 132mm + 10mm); left: calc(var(--bleed) + var(--m-in)); right: calc(var(--bleed) + var(--m-out)); }
-.case__facts { grid-column: 1 / span 5; }
-.case__facts .facts > div { grid-template-columns: 18mm 1fr; }
-.case__facts .label { margin-bottom: 3mm; }
-.case__story { grid-column: 7 / span 6; }
-.story-row { grid-template-columns: 20mm 1fr !important; }
-.story-row { display: grid; grid-template-columns: 24mm 1fr; gap: var(--gutter); padding: 3mm 0 3.6mm; border-top: .25mm solid var(--rule); }
-.story-row:last-child { border-bottom: .25mm solid var(--rule); }
-.story-row .d4 { font-size: 11pt; }
-.story-row .d4 small { display: block; font-family: var(--body); font-size: 5.6pt; font-weight: 800; letter-spacing: .18em; color: var(--signal); margin-bottom: 1.2mm; }
-.story-row p { font-size: 8pt; line-height: 1.55; color: #31373a; }
+/* ---------- 03 CEO message ---------- */
+.ceo__portrait { position: absolute; top: 21mm; left: 21mm; width: 64mm; }
+.ceo__portrait .ph { aspect-ratio: 3 / 4; }
+.ceo__text { position: absolute; top: 21mm; left: 97mm; right: 21mm; bottom: 23mm; display: flex; flex-direction: column; }
+.ceo__text .h1 { margin-top: 9mm; font-size: 32pt; }
+.ceo__text .lead { margin-top: 8mm; }
+.ceo__text .body { margin-top: 5mm; }
+.sign { margin-top: auto; padding-top: 4mm; border-top: .25mm solid var(--rule); display: flex; justify-content: space-between; align-items: flex-end; }
+.sign__name { font-family: var(--display); font-weight: 500; font-size: 15pt; text-transform: uppercase; color: var(--ink); line-height: 1; }
+.sign__role { margin-top: 1.4mm; font-size: 7pt; color: var(--concrete); }
+.ceo__pull { position: absolute; left: 21mm; width: 64mm; bottom: 23mm; }
+.ceo__pull .numeral { font-size: 64pt; }
+.ceo__pull p { margin-top: 2mm; font-size: 7.2pt; color: var(--concrete); line-height: 1.5; }
 
-.case__quote {
-  position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--bleed) + 66mm);
-  background: var(--ink); color: var(--paper);
-}
-.case__quote-inner { position: absolute; top: 9mm; left: calc(var(--bleed) + var(--m-in)); right: calc(var(--bleed) + var(--m-out)); }
-.case__quote .qmark { grid-column: 1 / span 1; font-family: var(--display); font-weight: 700; font-size: 64pt; line-height: .7; color: var(--signal); }
-.case__quote blockquote { grid-column: 2 / span 9; font-family: var(--display); font-weight: 500; font-size: 16pt; line-height: 1.14; letter-spacing: .002em; }
-.case__quote cite { grid-column: 2 / span 9; margin-top: 5mm; font-style: normal; display: flex; gap: 3mm; align-items: baseline; }
-.case__quote cite b { font-size: 7.6pt; letter-spacing: .04em; }
-.case__quote cite span { font-size: 6.6pt; color: var(--steel); }
-.case__quote .source { grid-column: 2 / span 10; margin-top: 3.4mm; font-size: 5.8pt; letter-spacing: .04em; color: rgba(163,168,171,.8); }
+/* ---------- 04 about ---------- */
+.about__img { left: 0; right: 0; top: 0; height: 139mm; }
+.about__img img { object-position: 50% 30%; }
+.about__body { position: absolute; left: 21mm; right: 21mm; top: 153mm; }
+.about__body .h1 { grid-column: 1 / span 5; }
+.about__body .copy { grid-column: 7 / span 6; }
+.about__stats { position: absolute; left: 21mm; right: 21mm; bottom: 25mm; }
+.about__stats .stat { grid-column: span 4; padding-top: 4mm; border-top: .25mm solid var(--rule-strong); }
+
+/* ---------- divider pages ---------- */
+.div__img { inset: 0; }
+.div__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,17,20,.86) 0%, rgba(14,17,20,.5) 26%, rgba(14,17,20,0) 50%); }
+.div__text { position: absolute; left: 21mm; right: 21mm; bottom: 30mm; }
+.div__text .numeral { font-size: 96pt; }
+.div__text .h1 { margin-top: 5mm; }
+.div__text .lead { margin-top: 6mm; max-width: 120mm; }
+.div__cap { left: 21mm; top: 21mm; }
+
+/* ---------- 06 services: construction ---------- */
+.svc-head { grid-row: 1; }
+.svc-head .eyebrow { grid-column: 1 / span 12; }
+.svc-head .h1 { grid-column: 1 / span 6; margin-top: 8mm; }
+.svc-head .lead { grid-column: 7 / span 6; margin-top: 8mm; align-self: end; }
+.con__photos { position: absolute; left: 21mm; right: 21mm; top: 76mm; height: 140mm; grid-template-rows: 1fr 1fr; row-gap: var(--gut); }
+.con__photos .a { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+.con__photos .b { grid-column: 8 / span 5; grid-row: 1; }
+.con__photos .c { grid-column: 8 / span 5; grid-row: 2; }
+.con__photos .ph img { object-position: 50% 50%; }
+.con__list { position: absolute; left: 21mm; right: 21mm; bottom: 26mm; }
+.con__list > div { grid-column: span 3; padding-top: 3.4mm; border-top: .25mm solid var(--rule-strong); }
+.con__list .h3 { margin-bottom: 1.6mm; }
+.con__list p { font-size: 7.4pt; line-height: 1.55; }
+
+/* ---------- 07 services: finishing ---------- */
+.fin__img { left: 0; top: 0; bottom: 0; width: 88mm; }
+.fin__img img { object-position: 38% 50%; }
+.fin__body { position: absolute; left: 103mm; right: 21mm; top: 21mm; bottom: 23mm; display: flex; flex-direction: column; }
+.fin__body .h1 { margin-top: 8mm; font-size: 34pt; }
+.fin__body .lead { margin-top: 5mm; font-size: 10.5pt; }
+.svc-list { margin-top: auto; }
+.svc-list li { display: grid; grid-template-columns: 9mm 1fr; padding: 3.1mm 0 3.4mm; border-top: .25mm solid var(--rule); }
+.svc-list li:last-child { border-bottom: .25mm solid var(--rule); }
+.svc-list .n { font-family: var(--display); font-weight: 500; font-size: 9pt; color: var(--red); line-height: 1.25; }
+.svc-list .h3 { margin-bottom: 1mm; }
+.svc-list p { font-size: 7.4pt; line-height: 1.5; }
+
+/* ---------- 08 approach ---------- */
+.steps { position: absolute; left: 21mm; right: 21mm; top: 88mm; grid-template-columns: repeat(5, 1fr); }
+.step { position: relative; padding-top: 7mm; padding-right: 3mm; }
+.step::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: .25mm solid var(--rule-strong); }
+.step::after { content: ""; position: absolute; top: -1.3mm; left: 0; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--paper); border: .5mm solid var(--red); }
+.step .numeral { font-size: 30pt; color: var(--concrete); }
+.step .h3 { margin: 3mm 0 1.6mm; }
+.step p { font-size: 7.3pt; line-height: 1.55; }
+.safety { position: absolute; left: 0; right: 0; bottom: 0; height: 137mm; background: var(--stone); }
+.safety__img { position: absolute; top: 0; bottom: 0; right: 0; width: 86mm; }
+.safety__img img { object-position: 60% 50%; }
+.safety__body { position: absolute; left: 21mm; width: 98mm; top: 14mm; bottom: 23mm; display: flex; flex-direction: column; }
+.safety__body .h2 { margin-top: 6mm; }
+.safety__list { margin-top: auto; }
+.safety__list li { display: grid; grid-template-columns: 7mm 1fr; padding: 3mm 0 3.2mm; border-top: .25mm solid rgba(14,17,20,.16); }
+.safety__list li .tri { margin-top: 1.2mm; }
+.safety__list b { display: block; color: var(--ink); font-weight: 700; font-size: 8pt; }
+.safety__list p { font-size: 7.4pt; line-height: 1.5; }
+
+/* ---------- project pages ---------- */
+.proj-head .eyebrow { grid-column: 1 / span 12; }
+.proj-head .h1 { grid-column: 1 / span 8; margin-top: 7mm; }
+.proj-head .lead { grid-column: 1 / span 8; margin-top: 5mm; font-size: 10.5pt; }
+
+.anb__main { position: absolute; left: 0; top: 0; bottom: 0; width: 118mm; }
+.anb__main img { object-position: 30% 50%; }
+.anb__side { position: absolute; left: 130mm; right: 21mm; top: 21mm; bottom: 23mm; display: flex; flex-direction: column; }
+.anb__side .h1 { margin-top: 7mm; font-size: 34pt; }
+.anb__side .lead { margin-top: 4mm; font-size: 9.6pt; line-height: 1.5; }
+.anb__side .facts { margin-top: 7mm; }
+.anb__side .facts > div { grid-template-columns: 17mm 1fr; }
+.anb__side .quote { margin-top: auto; }
+.anb__side .quote blockquote { font-size: 9.6pt; }
+.anb__thumb { position: absolute; left: 21mm; bottom: 23mm; width: 54mm; height: 40mm; border: 1.2mm solid var(--paper); }
+
+.pia__top { position: absolute; left: 21mm; right: 21mm; top: 21mm; }
+.pia__photos { position: absolute; left: 21mm; right: 21mm; top: 72mm; height: 146mm; }
+.pia__photos .a { grid-column: 1 / span 6; }
+.pia__photos .b { grid-column: 7 / span 6; }
+.pia__photos > figure { display: flex; flex-direction: column; min-height: 0; }
+.pia__photos .ph { flex: 1; min-height: 0; }
+.pia__bottom { position: absolute; left: 21mm; right: 21mm; bottom: 25mm; }
+.pia__bottom .facts { grid-column: 1 / span 6; }
+.pia__bottom .story { grid-column: 8 / span 5; }
+.pia__bottom .story .h3 { margin-bottom: 2mm; }
+
+.dmc__grid { position: absolute; left: 0; right: 0; top: 0; height: 186mm; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.4mm; display: grid; background: var(--paper); }
+.dmc__grid .ph { background: var(--graphite); }
+.dmc__grid .a { grid-row: 1 / span 2; }
+.dmc__body { position: absolute; left: 21mm; right: 21mm; top: 200mm; }
+.dmc__body .left { grid-column: 1 / span 6; }
+.dmc__body .left .h1 { margin-top: 6mm; }
+.dmc__body .right { grid-column: 8 / span 5; }
+
+/* ---------- 13 portfolio ---------- */
+.pf { position: absolute; left: 21mm; right: 21mm; top: 54mm; bottom: 26mm; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1.25fr 1fr 1fr; gap: 9mm var(--gut); }
+.pf figure { display: flex; flex-direction: column; min-height: 0; }
+.pf .ph { flex: 1; min-height: 0; }
+.pf .eh { grid-column: 1 / span 3; grid-row: 1; }
+.pf .sb { grid-column: 4 / span 3; grid-row: 1; }
+.pf .kd { grid-column: 1 / span 4; grid-row: 2; }
+.pf .fk { grid-column: 5 / span 2; grid-row: 2 / span 2; }
+.pf .bk { grid-column: 1 / span 4; grid-row: 3; }
+.pf .cap { margin-top: 2mm; }
+
+/* ---------- 14 on time ---------- */
+.ot__img { left: 0; right: 0; top: 0; height: 92mm; }
+.ot__img img { object-position: 50% 55%; }
+.ot__head { position: absolute; left: 21mm; right: 21mm; top: 104mm; }
+.ot__head .h1 { grid-column: 1 / span 7; margin-top: 6mm; }
+.ot__head .lead { grid-column: 8 / span 5; align-self: end; font-size: 10pt; }
+.ot__cards { position: absolute; left: 21mm; right: 21mm; top: 160mm; bottom: 25mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); column-gap: 10mm; }
+.otc { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding-top: 3.4mm; border-top: .25mm solid var(--rule-strong); }
+.otc .numeral { font-size: 34pt; }
+.otc .numeral small { display: block; margin-top: 1.4mm; font-family: var(--sans); font-weight: 700; font-size: 5.8pt; letter-spacing: .18em; text-transform: uppercase; color: var(--concrete); }
+.otc .h3 { margin-bottom: 1.2mm; }
+.otc p { font-size: 7.2pt; line-height: 1.5; }
+.otc p.by { margin-top: 1.4mm; font-size: 6.4pt; color: var(--concrete); }
+
+/* ---------- 15 register ---------- */
+.reg { position: absolute; left: 21mm; right: 21mm; top: 66mm; width: auto; border-collapse: collapse; }
+.reg th { text-align: left; font-size: 5.8pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--concrete); padding: 0 3mm 2.4mm 0; border-bottom: .3mm solid var(--rule-strong); }
+.reg td { padding: 2.25mm 3mm 2.35mm 0; border-bottom: .25mm solid var(--rule); font-size: 7.3pt; line-height: 1.4; vertical-align: top; }
+.reg td:first-child { font-family: var(--display); font-weight: 500; color: var(--concrete); font-size: 8pt; width: 8mm; }
+.reg td.p { font-weight: 700; color: var(--ink); width: 38mm; }
+.reg td.s { width: 50mm; }
+.reg .tbc { font-weight: 600; font-size: 6.4pt; }
+.reg-note { position: absolute; left: 21mm; right: 21mm; bottom: 26mm; }
+
+/* ---------- 16 clients ---------- */
+.cl__head { position: absolute; left: 21mm; right: 21mm; top: 21mm; }
+.cl__names { position: absolute; left: 21mm; right: 21mm; top: 74mm; display: flex; flex-wrap: wrap; gap: 0; border-top: .25mm solid var(--rule-light); border-bottom: .25mm solid var(--rule-light); }
+.cl__names span { flex: 1 1 auto; white-space: nowrap; padding: 3.6mm 1.6mm; font-family: var(--display); font-weight: 500; font-size: 8.8pt; letter-spacing: .03em; text-transform: uppercase; color: var(--paper); text-align: center; border-left: .25mm solid var(--rule-light); }
+.cl__names span:first-child { border-left: 0; }
+.cl__quotes { position: absolute; left: 21mm; right: 21mm; top: 104mm; bottom: 28mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); column-gap: 12mm; row-gap: 9mm; align-content: start; }
+.cl__quotes .quote blockquote { font-size: 9.2pt; line-height: 1.5; }
+.cl__quotes .quote blockquote::before { font-size: 26pt; height: 5.6mm; }
+.cl__quotes .quote cite { margin-top: 3mm; }
+
+/* ---------- 17 people ---------- */
+.ppl__head { position: absolute; left: 21mm; right: 21mm; top: 21mm; }
+.ppl__head .h1 { grid-column: 1 / span 7; margin-top: 7mm; }
+.ppl__head .lead { grid-column: 8 / span 5; align-self: end; font-size: 10pt; }
+.ppl__row { position: absolute; left: 21mm; right: 21mm; top: 82mm; grid-template-columns: repeat(4, 1fr); }
+.person .ph { aspect-ratio: 3 / 4; }
+.person h3 { margin-top: 3.4mm; }
+.person p { font-size: 6.8pt; color: var(--concrete); margin-top: .6mm; }
+.roster { position: absolute; left: 21mm; right: 21mm; top: 176mm; }
+.roster .eyebrow { margin-bottom: 4mm; }
+.roster ul { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); }
+.roster li { padding-top: 3mm; border-top: .25mm solid var(--rule-strong); }
+.roster li p { font-size: 6.8pt; color: var(--concrete); margin-top: .6mm; }
+.crew { position: absolute; left: 0; right: 0; bottom: 0; height: 64mm; }
+.crew img { object-position: 50% 40%; }
+.crew .cap--on { left: 21mm; top: 6mm; }
+
+/* ---------- 18 credentials ---------- */
+.cr__head { position: absolute; left: 21mm; right: 21mm; top: 21mm; }
+.cr__head .h1 { margin-top: 7mm; grid-column: 1 / span 7; }
+.cr__head .lead { grid-column: 8 / span 5; align-self: end; font-size: 10pt; }
+.cr__cols { position: absolute; left: 21mm; right: 21mm; top: 84mm; }
+.cr__cols .a { grid-column: 1 / span 6; }
+.cr__cols .b { grid-column: 8 / span 5; }
+.cr__cols .eyebrow { margin-bottom: 4mm; }
+.cr__cols .facts > div { grid-template-columns: 30mm 1fr; }
+.docs li { display: grid; grid-template-columns: 7mm 1fr; padding: 2.6mm 0 2.8mm; border-top: .25mm solid var(--rule); font-size: 8pt; color: var(--ink); font-weight: 500; }
+.docs li:last-child { border-bottom: .25mm solid var(--rule); }
+.docs li .tri { margin-top: 1.4mm; }
+.cr__note { margin-top: 6mm; padding: 4mm 4.6mm; background: var(--stone); }
+
+/* ---------- 19 contact ---------- */
+.ct__img { right: 0; top: 0; bottom: 0; width: 84mm; }
+.ct__img img { object-position: 46% 50%; }
+.ct__body { position: absolute; left: 21mm; width: 98mm; top: 21mm; bottom: 23mm; display: flex; flex-direction: column; }
+.ct__body .hero { margin-top: 10mm; font-size: 48pt; }
+.ct__body .lead { margin-top: 7mm; font-size: 10.5pt; }
+.ct__list { margin-top: auto; }
+.ct__list > div { padding: 3.4mm 0 3.6mm; border-top: .25mm solid var(--rule); display: grid; grid-template-columns: 24mm 1fr; }
+.ct__list > div:last-child { border-bottom: .25mm solid var(--rule); }
+.ct__list dt { font-size: 6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--concrete); padding-top: .9mm; }
+.ct__list dd { font-family: var(--display); font-weight: 500; font-size: 13pt; line-height: 1.25; color: var(--ink); letter-spacing: .01em; }
+.ct__list dd small { display: block; font-family: var(--sans); font-size: 7pt; font-weight: 400; color: var(--concrete); letter-spacing: 0; }
+
+/* ---------- 20 back cover ---------- */
+.back__logo { position: absolute; left: 50%; top: 118mm; width: 92mm; transform: translateX(-50%); }
+.back__line { position: absolute; left: 50%; top: 152mm; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.back__foot { position: absolute; left: 21mm; right: 21mm; bottom: 24mm; display: flex; justify-content: space-between; font-size: 6.6pt; color: var(--mist); letter-spacing: .04em; }
+.back__foot b { color: var(--paper); font-weight: 600; }
 </style>
 </head>
 <body>
 
-<!-- =============================================================== -->
-<!-- 01 · COVER                                                       -->
-<!-- =============================================================== -->
-<section class="sheet dark cover">
+<!-- ============================================================ 01 COVER -->
+<section class="sheet">
   <div class="page">
-    <div class="photo"><img src="../assets/photos/tower-finished.jpg" alt=""></div>
-    <div class="cover__shade"></div>
-    <div class="cover__coord">08°59' N · 38°45' E · ADDIS ABABA</div>
-    <div class="safe">
-      <div class="cover__top">
-        <img class="cover__logo" src="../assets/logo/logo-white.png" alt="Star Angels Construction PLC">
-        <div class="cover__edition">
-          <span class="label" style="color:var(--steel)">Company Profile</span>
-          <span class="num">2026</span>
-        </div>
-      </div>
-
-      <div class="cover__main">
-        <div class="cover__kicker label"><span class="tri"></span>Construction &amp; Finishing · Addis Ababa</div>
-        <h1 class="d1">Built and finished<br><span class="muted-line">with the same</span><br><em>precision.</em></h1>
-      </div>
-
-      <div class="cover__base">
-        <div><div class="label">Established</div>2016<br>Bole Road, Addis Ababa</div>
-        <div><div class="label">Capability</div>Structural &amp; civil construction, high-rise painting, glazing, facade maintenance and renovation</div>
-        <div><div class="label">Contact</div>starangelsconstruction.com<br>+251 913 790 984</div>
-      </div>
+    <img class="cover__logo" src="../assets/logo/logo-dark.png" alt="Star Angels Construction PLC">
+    <div class="cover__meta">
+      <div class="eyebrow eyebrow--plain">Company Profile</div>
+      <span class="cover__year">2026</span>
     </div>
+    <div class="cover__title">
+      <h1 class="hero">Built and finished<br>with the same precision.</h1>
+    </div>
+    <div class="cover__sub">
+      <p><b>Construction &amp; Finishing</b><br>Structural works · High-rise painting · Glazing · Facades</p>
+      <p style="text-align:right"><b>Addis Ababa, Ethiopia</b><br>Since 2016</p>
+    </div>
+    <div class="bleed cover__img"><img src="../assets/photos/piassa-rope.jpg" alt="Star Angels technicians on rope access painting a facade, Piassa 70/30 Corridor"></div>
+    <div class="cover__seam"></div>
   </div>
 </section>
 
-<!-- =============================================================== -->
-<!-- 07 · SERVICES                                                    -->
-<!-- =============================================================== -->
-<section class="sheet services">
+<!-- ============================================================ 02 CONTENTS -->
+<section class="sheet">
   <div class="page">
-    <div class="safe">
-      <div class="marker"><span class="marker__num">03</span><span class="marker__rule"></span>Services<span class="marker__end">What we deliver</span></div>
-
-      <div class="grid services__head">
-        <h2 class="d2">Seven scopes.<br><span class="muted-line">One accountable</span><br><em>team.</em></h2>
-        <p class="lead">From foundations and reinforcement to the final coat on the facade, Star Angels delivers structural work and high-rise finishing in-house, planned around access, safety and the people using the building.</p>
-      </div>
-
-      <div class="grid services__photos">
-        <figure><div class="photo"><img src="../assets/photos/rope-access.jpg" alt="Star Angels technicians on rope access working on a building facade"></div><figcaption class="caption"><b>01</b>Rope-access facade work</figcaption></figure>
-        <figure><div class="photo"><img src="../assets/photos/rebar-crew.jpg" alt="Star Angels crew assembling reinforcement cages on site"></div><figcaption class="caption"><b>02</b>In-house reinforcement</figcaption></figure>
-        <figure><div class="photo"><img src="../assets/photos/formwork-crew.jpg" alt="Star Angels crew setting up formwork on site"></div><figcaption class="caption"><b>03</b>Formwork</figcaption></figure>
-      </div>
-
-      <div class="grid services__list">
-        <div class="svc"><span class="svc__n">01</span><div><h3 class="d4">Structural &amp; Civil Construction</h3><p>Foundations, reinforcement, formwork and concrete work delivered in-house: the structural scope everything else is built on.</p></div></div>
-        <div class="svc"><span class="svc__n">02</span><div><h3 class="d4">High-Rise Painting</h3><p>From single facades to full tower recoats, planned around access, weather and occupancy.</p></div></div>
-        <div class="svc"><span class="svc__n">03</span><div><h3 class="d4">Glass Solutions</h3><p>Every pane measured, cut and fitted: mirrors, curtain walls and specialty glazing by technicians trained for height.</p></div></div>
-        <div class="svc"><span class="svc__n">04</span><div><h3 class="d4">Building Decoration</h3><p>Interiors and exteriors taken from functional to memorable, with finishes matched to how the space is used.</p></div></div>
-        <div class="svc"><span class="svc__n">05</span><div><h3 class="d4">Facade &amp; Structural Maintenance</h3><p>Rope-access and lift-based cleaning that keeps glass, stone and metal surfaces maintained year-round.</p></div></div>
-        <div class="svc"><span class="svc__n">06</span><div><h3 class="d4">Facade Renovation</h3><p>Aging exteriors restored to current standards: repair, resealing and refinishing in one coordinated scope.</p></div></div>
-        <div class="svc"><span class="svc__n">07</span><div><h3 class="d4">Consultancy</h3><p>Before budget is committed, we scope the work realistically: what it will actually take, cost and require access-wise.</p></div></div>
-        <div class="svc-note"><span class="label"><span class="tri"></span>Tender-ready</span><p>Registration, licensing, insurance and project-history documentation are available on request for tender submissions.</p></div>
-      </div>
+    <div class="contents__body">
+      <div class="eyebrow">Contents</div>
+      <p class="lead contents__intro">Star Angels Construction PLC is an Addis Ababa contractor that builds and finishes buildings in-house: from foundations and reinforcement to the final coat on a high-rise facade.</p>
+      <ol class="toc">
+        <li><span class="n">01</span><span class="t">About Star Angels</span><span class="p">03</span></li>
+        <li><span class="n">02</span><span class="t">Services &amp; Approach</span><span class="p">05</span></li>
+        <li><span class="n">03</span><span class="t">Selected Projects</span><span class="p">09</span></li>
+        <li><span class="n">04</span><span class="t">Clients</span><span class="p">16</span></li>
+        <li><span class="n">05</span><span class="t">People</span><span class="p">17</span></li>
+        <li><span class="n">06</span><span class="t">Company &amp; Credentials</span><span class="p">18</span></li>
+        <li><span class="n">07</span><span class="t">Contact</span><span class="p">19</span></li>
+      </ol>
+      <p class="small contents__credit"><b class="strong">Cover</b> Rope-access facade painting, Piassa 70/30 Corridor, Addis Ababa. <b class="strong">Right</b> Anbessa, Tor Hailoch. All photographs show Star Angels projects and crews.</p>
     </div>
-    <div class="folio"><img class="folio__mark" src="../assets/logo/mark-dark.png" alt="">Star Angels Construction PLC · Company Profile 2026<span class="folio__pg"><small>Services</small>07</span></div>
+    <div class="bleed contents__strip"><img src="../assets/photos/anbessa-tower.jpg" alt="Anbessa tower, Tor Hailoch"></div>
+    <div class="folio" style="right:86mm"><b>Star Angels Construction PLC</b><span class="folio__n">02</span></div>
   </div>
 </section>
 
-<!-- =============================================================== -->
-<!-- 15 · FEATURED PROJECT: TSEGA CONDOMINIUM                         -->
-<!-- =============================================================== -->
-<section class="sheet case">
+<!-- ============================================================ 03 CEO MESSAGE -->
+<section class="sheet">
   <div class="page">
-    <div class="case__hero photo"><img src="../assets/photos/tsega-a.jpg" alt="Tsega Condominium G+4 mixed-use building, Addis Ababa"><div class="case__hero-shade"></div>
-      <div class="case__hero-top"><div class="marker" style="color:rgba(244,241,235,.92)"><span class="marker__num">05</span><span class="marker__rule"></span>Featured Projects<span class="marker__end">Project 03 / 05</span></div></div>
-      <div class="case__title">
-        <div class="label"><span class="tri"></span>Residential · Nifas Silk Lafto, Addis Ababa</div>
-        <h2 class="d1">Tsega <em>Condominium</em></h2>
-        <p>External finishing, painting, electrical line installation and facade lighting for a G+4 mixed-use residential building, completed for the Tsega Condominium House Cooperative Society.</p>
+    <figure class="ceo__portrait">
+      <div class="ph"><img src="../assets/photos/portrait-yared.jpg" alt="Yared Kebede, CEO and Co-Founder"></div>
+      <figcaption class="cap"><b>Yared Kebede</b>, CEO &amp; Co-Founder</figcaption>
+    </figure>
+    <div class="ceo__pull">
+      <div class="numeral">2016</div>
+      <p>Star Angels begins in Addis Ababa as a local contracting outfit.</p>
+    </div>
+    <div class="ceo__text">
+      <div class="eyebrow">01 · A message from our CEO</div>
+      <h2 class="h1">A building is only as good as its finish.</h2>
+      <p class="lead lead--sm">When we started Star Angels in Addis Ababa in 2016, the idea was simple: a building should be built and finished with the same precision, from the foundation to the last coat of paint.</p>
+      <div class="body">
+        <p>Since then we have grown from a local contracting outfit into a team trusted with structural, glazing and facade work on some of the city's most visible buildings. We keep our crews in-house, we train them for work at height, and we plan every job around the people who use the building each day.</p>
+        <p>This profile sets out what we do, how we work and the projects that speak for us. Our registration, licensing, insurance and project-history documents are available on request. We would welcome the opportunity to discuss your next project.</p>
+      </div>
+      <div class="sign">
+        <div><div class="sign__name">Yared Kebede</div><div class="sign__role">CEO &amp; Co-Founder, Star Angels Construction PLC</div></div>
+        <span class="small tbc">Draft wording for CEO approval</span>
       </div>
     </div>
+    <div class="folio"><b>About Star Angels</b><span class="folio__n">03</span></div>
+  </div>
+</section>
 
-    <div class="case__body grid">
-      <div class="case__facts">
-        <div class="label label--red">Project facts</div>
+<!-- ============================================================ 04 ABOUT -->
+<section class="sheet">
+  <div class="page">
+    <div class="bleed about__img"><img src="../assets/photos/anbessa-crew.jpg" alt="A Star Angels crew member overlooking Addis Ababa from the Anbessa site"></div>
+    <div class="about__body grid">
+      <div style="grid-column:1/span 12; margin-bottom:6mm" class="eyebrow">Who we are</div>
+      <h2 class="h1">Structure and finish, under one roof.</h2>
+      <div class="copy body">
+        <p class="lead lead--sm" style="margin-bottom:3.4mm">Most buildings pass through several contractors between the first pour and the final coat. Star Angels was set up so they don't have to.</p>
+        <p>Our crews deliver foundations, reinforcement, formwork and concrete, then return for the high-rise painting, glazing and facade work that makes the building's first impression. Rope-access and lift-based teams are trained for height, and work in occupied buildings is scheduled around tenants.</p>
+      </div>
+    </div>
+    <div class="about__stats grid">
+      <div class="stat"><div class="numeral">2016</div><p>Founded in Addis Ababa.<br>Headquartered on Bole Road.</p></div>
+      <div class="stat"><div class="numeral">07</div><p>Service lines, from structural<br>works to facade renovation.</p></div>
+      <div class="stat"><div class="numeral">06</div><p>Client letters of recommendation<br>and completion certificates on file.</p></div>
+    </div>
+    <div class="folio"><b>About Star Angels</b><span class="folio__n">04</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 DIVIDER: SERVICES -->
+<section class="sheet ink">
+  <div class="page">
+    <div class="bleed div__img"><img src="../assets/photos/piassa-rope-c.jpg" alt="Rope-access painting on the Piassa 70/30 Corridor blocks" style="object-position:50% 40%"></div>
+    <div class="div__shade"></div>
+    <div class="div__text on-photo">
+      <div class="numeral">02</div>
+      <h2 class="h1">Services &amp; Approach</h2>
+      <p class="lead">The finish is where a building makes its first impression. We treat it with the same discipline as the structure behind it.</p>
+    </div>
+    <div class="folio folio--light"><b>Piassa 70/30 Corridor · Rope-access painting</b><span class="folio__n">05</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 SERVICES: CONSTRUCTION -->
+<section class="sheet">
+  <div class="page">
+    <div class="safe">
+      <div class="grid svc-head">
+        <div class="eyebrow">Services · Construction</div>
+        <h2 class="h1">The structure, built in-house.</h2>
+        <p class="lead lead--sm">Foundations, reinforcement, formwork and concrete, delivered by our own crews. It is the structural scope everything else is built on.</p>
+      </div>
+    </div>
+    <div class="grid con__photos">
+      <div class="ph a"><img src="../assets/photos/dmc-formwork.jpg" alt="Star Angels crew fixing formwork against a reinforced wall, DMC project"></div>
+      <div class="ph b"><img src="../assets/photos/dmc-cages.jpg" alt="Reinforcement cages on deck, DMC project" style="object-position:50% 60%"></div>
+      <div class="ph c"><img src="../assets/photos/dmc-crane.jpg" alt="Tower crane and column reinforcement, DMC project" style="object-position:50% 70%"></div>
+    </div>
+    <div class="grid con__list">
+      <div><h3 class="h3">Foundations</h3><p>Set out and built to the structural drawings, ready for the frame.</p></div>
+      <div><h3 class="h3">Reinforcement</h3><p>Cages, mats and column steel cut, tied and fixed on site.</p></div>
+      <div><h3 class="h3">Formwork</h3><p>Wall, column and slab formwork erected, braced and struck.</p></div>
+      <div><h3 class="h3">Concrete</h3><p>Placement and finishing coordinated with the structural programme.</p></div>
+    </div>
+    <div class="folio"><b>Services · DMC Project, structural works</b><span class="folio__n">06</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 SERVICES: FINISHING -->
+<section class="sheet">
+  <div class="page">
+    <div class="bleed fin__img"><img src="../assets/photos/piassa-rope-b.jpg" alt="Technicians on rope access applying the finish coat, Piassa 70/30 Corridor"></div>
+    <div class="fin__body">
+      <div class="eyebrow">Services · Finishing &amp; Facades</div>
+      <h2 class="h1">Finishing at height.</h2>
+      <p class="lead">Painting, glazing and facade work planned around access, weather and occupancy.</p>
+      <ol class="svc-list">
+        <li><span class="n">02</span><div><h3 class="h3">High-Rise Painting</h3><p>From single facades to full tower recoats, without disrupting the people inside.</p></div></li>
+        <li><span class="n">03</span><div><h3 class="h3">Glass Solutions</h3><p>Mirrors, curtain walls and specialty glazing, measured, cut and fitted by technicians trained for height.</p></div></li>
+        <li><span class="n">04</span><div><h3 class="h3">Building Decoration</h3><p>Interior and exterior finishes matched to how the space is actually used.</p></div></li>
+        <li><span class="n">05</span><div><h3 class="h3">Facade &amp; Structural Maintenance</h3><p>Rope-access and lift-based cleaning for glass, stone and metal, year-round.</p></div></li>
+        <li><span class="n">06</span><div><h3 class="h3">Facade Renovation</h3><p>Repair, resealing and refinishing of ageing exteriors in one coordinated scope.</p></div></li>
+        <li><span class="n">07</span><div><h3 class="h3">Consultancy</h3><p>A realistic view of scope, cost and access before budget is committed.</p></div></li>
+      </ol>
+    </div>
+    <div class="folio" style="left:103mm"><b>Services</b><span class="folio__n">07</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 APPROACH -->
+<section class="sheet">
+  <div class="page">
+    <div class="safe">
+      <div class="grid svc-head">
+        <div class="eyebrow">How we work</div>
+        <h2 class="h1">Five steps, one accountable team.</h2>
+        <p class="lead lead--sm">Every job follows the same sequence, from the first site walk to sign-off against the agreed scope.</p>
+      </div>
+    </div>
+    <div class="grid steps">
+      <div class="step"><div class="numeral">01</div><h3 class="h3">Site assessment</h3><p>We walk the building, assess access and scope the real condition of the surface or glazing.</p></div>
+      <div class="step"><div class="numeral">02</div><h3 class="h3">Proposal &amp; plan</h3><p>An itemised plan: materials, timeline, safety protocol and cost.</p></div>
+      <div class="step"><div class="numeral">03</div><h3 class="h3">Access &amp; safety</h3><p>Rope access, lifts or scaffolding, whatever the job requires, set up to code.</p></div>
+      <div class="step"><div class="numeral">04</div><h3 class="h3">Execution</h3><p>Skilled crews carry out the work with minimal disruption to occupants.</p></div>
+      <div class="step"><div class="numeral">05</div><h3 class="h3">Quality &amp; handover</h3><p>Final inspection against the original scope before sign-off.</p></div>
+    </div>
+    <div class="safety">
+      <div class="safety__body">
+        <div class="eyebrow">Safety &amp; quality</div>
+        <h2 class="h2">Planned for height.<br>Checked before handover.</h2>
+        <ul class="safety__list">
+          <li><span class="tri"></span><div><b>Height-trained crews</b><p>Rope-access and lift-based technicians, trained for work on high-rise facades.</p></div></li>
+          <li><span class="tri"></span><div><b>Minimal disruption</b><p>Scheduling and access planned around tenants and building operations.</p></div></li>
+          <li><span class="tri"></span><div><b>Quality management</b><p>A dedicated Quality Manager inspects the work against scope before sign-off.</p></div></li>
+        </ul>
+      </div>
+      <div class="safety__img bleed"><img src="../assets/photos/dmc-shaft.jpg" alt="Star Angels crew member in hi-vis working inside a reinforced shaft, DMC project"></div>
+    </div>
+    <div class="folio" style="right:99mm"><b>Services &amp; Approach</b><span class="folio__n">08</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 DIVIDER: PROJECTS -->
+<section class="sheet ink">
+  <div class="page">
+    <div class="bleed div__img"><img src="../assets/photos/eaglehills-tower.jpg" alt="Eagle Hills tower, La Gare, Addis Ababa" style="object-position:50% 50%"></div>
+    <div class="div__shade"></div>
+    <div class="div__text on-photo">
+      <div class="numeral">03</div>
+      <h2 class="h1">Selected Projects</h2>
+      <p class="lead">Towers, mixed-use blocks, malls and hotels across Addis Ababa, built and finished by Star Angels crews.</p>
+    </div>
+    <div class="folio folio--light"><b>Eagle Hills, La Gare</b><span class="folio__n">09</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 ANBESSA -->
+<section class="sheet">
+  <div class="page">
+    <div class="bleed anb__main"><img src="../assets/photos/anbessa-facade.jpg" alt="Finished facade of the Anbessa 2B+G+12 building, Tor Hailoch"></div>
+    <div class="ph anb__thumb"><img src="../assets/photos/anbessa-wide.jpg" alt="Anbessa facade during finishing"></div>
+    <div class="anb__side">
+      <div class="eyebrow">Project · National Premix</div>
+      <h2 class="h1">Anbessa</h2>
+      <p class="lead">External putty and paint for a 2B+G+12 tower, delivered alongside the Piassa 70/30 Corridor for the same client.</p>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>National Premix Construction PLC</dd></div>
+        <div><dt>Location</dt><dd>Tor Hailoch, Addis Ababa</dd></div>
+        <div><dt>Building</dt><dd>Block 2 · 2 basements, ground + 12</dd></div>
+        <div><dt>Scope</dt><dd>External putty &amp; paint</dd></div>
+        <div><dt>Contract</dt><dd class="big">ETB 4,046,729.14</dd></div>
+      </dl>
+      <p class="small" style="margin-top:1.6mm">Combined value, Anbessa and Piassa 70/30 Corridor.</p>
+      <div class="quote">
+        <blockquote>Our team exhibited exceptional craftsmanship and meticulous attention to detail throughout.</blockquote>
+        <cite><b>Mikiyas Bezabeh</b>Acting CEO, National Premix Construction PLC · Letter Ref. NP/COL-56/26</cite>
+      </div>
+    </div>
+    <div class="folio" style="left:130mm"><b>Selected Projects</b><span class="folio__n">10</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 11 PIASSA -->
+<section class="sheet">
+  <div class="page">
+    <div class="pia__top grid proj-head">
+      <div class="eyebrow">Project · National Premix</div>
+      <h2 class="h1">Piassa 70/30 Corridor</h2>
+      <p class="lead">External putty and paint across Blocks A and C, scoped, budgeted and executed under one coordinated plan.</p>
+    </div>
+    <div class="grid pia__photos">
+      <figure class="a"><div class="ph"><img src="../assets/photos/piassa-rope.jpg" alt="Rope-access painting in progress" style="object-position:50% 45%"></div><figcaption class="cap"><b>During</b> · Finish coat applied by rope access over the putty base</figcaption></figure>
+      <figure class="b"><div class="ph"><img src="../assets/photos/piassa-finished.jpg" alt="Finished Piassa blocks" style="object-position:50% 50%"></div><figcaption class="cap"><b>After</b> · The finished 70/30 Corridor blocks</figcaption></figure>
+    </div>
+    <div class="grid pia__bottom">
+      <dl class="facts">
+        <div><dt>Client</dt><dd>National Premix Construction PLC</dd></div>
+        <div><dt>Location</dt><dd>Piassa, Addis Ababa</dd></div>
+        <div><dt>Buildings</dt><dd>70/30 Corridor, Blocks A &amp; C</dd></div>
+        <div><dt>Scope</dt><dd>External putty &amp; paint</dd></div>
+      </dl>
+      <div class="story">
+        <h3 class="h3">Outcome</h3>
+        <p>Both blocks were finished in full compliance with the agreed contract terms, technical specifications and required standards, with communication kept clear and timely from planning through the final walkthrough.</p>
+      </div>
+    </div>
+    <div class="folio"><b>Selected Projects</b><span class="folio__n">11</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 12 DMC -->
+<section class="sheet">
+  <div class="page">
+    <div class="dmc__grid">
+      <div class="ph a"><img src="../assets/photos/dmc-rebar-wall.jpg" alt="Wall reinforcement and formwork, DMC project"></div>
+      <div class="ph"><img src="../assets/photos/dmc-deck.jpg" alt="Slab reinforcement and crew, DMC project"></div>
+      <div class="ph"><img src="../assets/photos/dmc-walls.jpg" alt="Braced wall formwork, DMC project" style="object-position:50% 50%"></div>
+      <div class="ph"><img src="../assets/photos/dmc-columns.jpg" alt="Column reinforcement and formwork with crew, DMC project" style="object-position:50% 60%"></div>
+      <div class="ph"><img src="../assets/photos/dmc-crane-base.jpg" alt="Reinforcement at the tower-crane base, DMC project" style="object-position:50% 50%"></div>
+    </div>
+    <div class="dmc__body grid">
+      <div class="left">
+        <div class="eyebrow">Project · Structural works</div>
+        <h2 class="h1">DMC Project</h2>
+        <p class="lead lead--sm" style="margin-top:5mm">Reinforcement and formwork on an active high-rise site, carried out by Star Angels' own structural crews.</p>
+      </div>
+      <dl class="facts right">
+        <div><dt>Client</dt><dd><span class="tbc">client name</span></dd></div>
+        <div><dt>Location</dt><dd><span class="tbc">location</span></dd></div>
+        <div><dt>Scope</dt><dd>Reinforcement &amp; formwork</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+    <div class="folio"><b>Selected Projects</b><span class="folio__n">12</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 13 PORTFOLIO -->
+<section class="sheet">
+  <div class="page">
+    <div class="safe">
+      <div class="grid proj-head">
+        <div class="eyebrow">Portfolio</div>
+        <h2 class="h1">More of our work.</h2>
+      </div>
+    </div>
+    <div class="pf">
+      <figure class="eh"><div class="ph"><img src="../assets/photos/eaglehills-tower-b.jpg" alt="Eagle Hills tower" style="object-position:50% 40%"></div><figcaption class="cap"><b>Eagle Hills</b> · La Gare</figcaption></figure>
+      <figure class="sb"><div class="ph"><img src="../assets/photos/sunbird.jpg" alt="Sunbird building" style="object-position:50% 40%"></div><figcaption class="cap"><b>Sunbird</b></figcaption></figure>
+      <figure class="kd"><div class="ph"><img src="../assets/photos/kafdem-night.jpg" alt="Kafdem building at night" style="object-position:50% 50%"></div><figcaption class="cap"><b>Kafdem</b></figcaption></figure>
+      <figure class="fk"><div class="ph"><img src="../assets/photos/fikima.jpg" alt="Fikima Real Estate building" style="object-position:50% 30%"></div><figcaption class="cap"><b>Fikima Real Estate</b></figcaption></figure>
+      <figure class="bk"><div class="ph"><img src="../assets/photos/bereka.jpg" alt="Bereka building" style="object-position:50% 50%"></div><figcaption class="cap"><b>Bereka</b></figcaption></figure>
+    </div>
+    <div class="folio"><b>Selected Projects</b><span class="folio__n">13</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 14 ON TIME -->
+<section class="sheet">
+  <div class="page">
+    <div class="bleed ot__img"><img src="../assets/photos/jemo-mall.jpg" alt="Jemo Mall, renovated and repainted by Star Angels"></div>
+    <div class="ot__head grid">
+      <div class="eyebrow" style="grid-column:1/span 12">On schedule, on record</div>
+      <h2 class="h1">Delivered when we said we would.</h2>
+      <p class="lead">Six engagements, each confirmed in writing by the client.</p>
+    </div>
+    <div class="ot__cards">
+      <div class="otc"><div class="numeral">22<small>days</small></div><div><h3 class="h3">Jemo Mall</h3><p>Wall surface renovation and full interior and exterior painting.</p><p class="by">GAF General Merchandise P.L.C.</p></div></div>
+      <div class="otc"><div class="numeral">14<small>days</small></div><div><h3 class="h3">Jemo Gym &amp; SPA</h3><p>LED lighting, electrical work and gypsum wall finishing.</p><p class="by">GAF General Merchandise P.L.C.</p></div></div>
+      <div class="otc"><div class="numeral">3<small>blocks · 1 month</small></div><div><h3 class="h3">Tiyet Bet</h3><p>External painting across three blocks, as subcontractor alongside Eagle Construction Finishing.</p><p class="by">OVID Construction</p></div></div>
+      <div class="otc"><div class="numeral">9<small>days</small></div><div><h3 class="h3">Grand Dima Hotel</h3><p>Painting and finishing work, with no complaints raised.</p><p class="by">Grand Dima Hotel</p></div></div>
+      <div class="otc"><div class="numeral">G+4<small>on time</small></div><div><h3 class="h3">Tsega Condominium</h3><p>External finishing, painting, electrical lines and facade lighting.</p><p class="by">Tsega Condominium House Cooperative Society</p></div></div>
+      <div class="otc"><div class="numeral">2<small>sites · 1 client</small></div><div><h3 class="h3">Anbessa &amp; Piassa</h3><p>Two concurrent putty-and-paint engagements, run under one coordinated plan.</p><p class="by">National Premix Construction PLC</p></div></div>
+    </div>
+    <div class="folio"><b>Selected Projects</b><span class="folio__n">14</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 15 REGISTER -->
+<section class="sheet">
+  <div class="page">
+    <div class="safe">
+      <div class="grid proj-head">
+        <div class="eyebrow">Project register</div>
+        <h2 class="h1">Project history.</h2>
+        <p class="lead">Named projects delivered by Star Angels. Values and documents are available to tender evaluators on request.</p>
+      </div>
+    </div>
+    <table class="reg">
+      <thead><tr><th>No.</th><th>Project</th><th>Client</th><th>Scope</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td class="p">Anbessa, Block 2</td><td>National Premix Construction PLC</td><td class="s">External putty &amp; paint · 2B+G+12</td><td>Tor Hailoch</td></tr>
+        <tr><td>02</td><td class="p">Piassa 70/30 Corridor</td><td>National Premix Construction PLC</td><td class="s">External putty &amp; paint · Blocks A &amp; C</td><td>Piassa</td></tr>
+        <tr><td>03</td><td class="p">Jemo Mall</td><td>GAF General Merchandise P.L.C.</td><td class="s">Wall renovation &amp; full painting · 22 days</td><td>Nifas Silk Lafto</td></tr>
+        <tr><td>04</td><td class="p">Jemo Gym &amp; SPA</td><td>GAF General Merchandise P.L.C.</td><td class="s">LED lighting, electrical &amp; gypsum · 14 days</td><td>Jemo</td></tr>
+        <tr><td>05</td><td class="p">Tsega Condominium</td><td>Tsega Condominium House Coop. Society</td><td class="s">External finishing, painting, electrical &amp; facade lighting</td><td>Nifas Silk Lafto</td></tr>
+        <tr><td>06</td><td class="p">Tiyet Bet</td><td>OVID Construction</td><td class="s">External painting, 3 blocks · 1 month</td><td>Tiyet Bet</td></tr>
+        <tr><td>07</td><td class="p">Grand Dima Hotel</td><td>Grand Dima Hotel</td><td class="s">Painting &amp; finishing · 9 days</td><td>Addis Ababa</td></tr>
+        <tr><td>08</td><td class="p">DMC Project</td><td><span class="tbc tbc--only"></span></td><td class="s">Reinforcement &amp; formwork</td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>09</td><td class="p">Eagle Hills</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td>La Gare</td></tr>
+        <tr><td>10</td><td class="p">La'Gahare</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>11</td><td class="p">East African Holding</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>12</td><td class="p">PPP Project</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>13</td><td class="p">Sunbird</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>14</td><td class="p">Kafdem</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>15</td><td class="p">Fikima Real Estate</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+        <tr><td>16</td><td class="p">Bereka</td><td><span class="tbc tbc--only"></span></td><td class="s"><span class="tbc tbc--only"></span></td><td><span class="tbc tbc--only"></span></td></tr>
+      </tbody>
+    </table>
+    <p class="small reg-note">All locations are in Addis Ababa. <span class="tbc">marks details still to be confirmed by Star Angels before publication.</span></p>
+    <div class="folio"><b>Selected Projects</b><span class="folio__n">15</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 16 CLIENTS -->
+<section class="sheet ink">
+  <div class="page">
+    <div class="cl__head grid">
+      <div class="eyebrow" style="grid-column:1/span 12">04 · Clients</div>
+      <h2 class="h1" style="grid-column:1/span 8; margin-top:7mm">In our clients' words.</h2>
+    </div>
+    <div class="cl__names">
+      <span>National Premix</span><span>GAF General Merchandise</span><span>OVID Construction</span><span>Tsega Cooperative</span><span>Grand Dima Hotel</span>
+    </div>
+    <div class="cl__quotes">
+      <div class="quote"><blockquote>Star Angels has successfully completed finishing work in full compliance with the agreed contract terms, technical specifications and required standards.</blockquote><cite><b>Mikiyas Bezabeh</b>Acting CEO, National Premix Construction PLC · Anbessa &amp; Piassa</cite></div>
+      <div class="quote"><blockquote>One of their most impressive accomplishments was the completion of 3 blocks within just one month, a testament to their exceptional craftsmanship.</blockquote><cite><b>Nollawi Tefera</b>Project Manager, OVID Construction · Tiyet Bet</cite></div>
+      <div class="quote"><blockquote>We confidently recommend Star Angels to any organization seeking reliable and high-quality building finishing and renovation services.</blockquote><cite><b>Mekedes Bekele</b>GAF General Merchandise P.L.C. · Jemo Mall</cite></div>
+      <div class="quote"><blockquote>Their management maintained excellent communication and took full responsibility for the quality and safety of the installation.</blockquote><cite><b>Tesfaye Kidane</b>GAF General Merchandise P.L.C. · Jemo Gym &amp; SPA</cite></div>
+      <div class="quote"><blockquote>We gladly certify that the company is capable and trustworthy for similar construction works.</blockquote><cite><b>Shifet Aduna</b>General Manager, Tsega Condominium House Cooperative Society</cite></div>
+      <div class="quote"><blockquote>We thank you for the quality painting and finishing work you provided, and for using your time appropriately.</blockquote><cite><b>Hotel Management</b>Grand Dima Hotel · Ref. G/D/H/0059/17</cite></div>
+    </div>
+    <p class="small" style="position:absolute; left:21mm; right:21mm; bottom:21mm">Quotations are taken from letters of recommendation and completion certificates held on file. Amharic originals are quoted in English translation.</p>
+    <div class="folio"><b>Clients</b><span class="folio__n">16</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 17 PEOPLE -->
+<section class="sheet">
+  <div class="page">
+    <div class="ppl__head grid">
+      <div class="eyebrow" style="grid-column:1/span 12">05 · People</div>
+      <h2 class="h1">The team accountable for the work.</h2>
+      <p class="lead">A family-founded company with its own management, quality and site leadership.</p>
+    </div>
+    <div class="ppl__row grid">
+      <div class="person"><div class="ph"><img src="../assets/photos/portrait-yared.jpg" alt="Yared Kebede"></div><h3 class="h3">Yared Kebede</h3><p>CEO &amp; Co-Founder</p></div>
+      <div class="person"><div class="ph"><img src="../assets/photos/portrait-hibist.jpg" alt="Hibist Kebede"></div><h3 class="h3">Hibist Kebede</h3><p>VP &amp; Co-Founder</p></div>
+      <div class="person"><div class="ph"><img src="../assets/photos/portrait-birhanu.jpg" alt="Birhanu Abate"></div><h3 class="h3">Birhanu Abate</h3><p>Quality Manager</p></div>
+      <div class="person"><div class="ph"><img src="../assets/photos/portrait-tamrat.jpg" alt="Tamrat Dibaba"></div><h3 class="h3">Tamrat Dibaba</h3><p>Foreman</p></div>
+    </div>
+    <div class="roster">
+      <div class="eyebrow">Management &amp; technical team</div>
+      <ul>
+        <li><h3 class="h3">Dawit Eshetu</h3><p>Construction Manager</p></li>
+        <li><h3 class="h3">Meron Yeshiwond</h3><p>Architect</p></li>
+        <li><h3 class="h3">Henok Kebede</h3><p>Auditor</p></li>
+        <li><h3 class="h3">Meskerem Kebede</h3><p>Marketing Manager</p></li>
+      </ul>
+    </div>
+    <div class="bleed crew"><img src="../assets/photos/dmc-crew.jpg" alt="Star Angels crew tying reinforcement cages, DMC project" style="object-position:50% 42%"><span class="cap--on"><b>On site</b> · Star Angels crew, DMC Project</span></div>
+    <div class="folio folio--light"><b>People</b><span class="folio__n">17</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 18 CREDENTIALS -->
+<section class="sheet">
+  <div class="page">
+    <div class="cr__head grid">
+      <div class="eyebrow" style="grid-column:1/span 12">06 · Company &amp; credentials</div>
+      <h2 class="h1">Ready for tender.</h2>
+      <p class="lead">The company details evaluators ask for, with full documentation available on request.</p>
+    </div>
+    <div class="cr__cols grid">
+      <div class="a">
+        <div class="eyebrow eyebrow--plain">Company details</div>
         <dl class="facts">
-          <div><dt>Client</dt><dd>Tsega Condominium House Cooperative Society (Tsega No. 2)</dd></div>
-          <div><dt>Location</dt><dd>Nifas Silk Lafto Sub-City, Woreda 15, Addis Ababa</dd></div>
-          <div><dt>Building</dt><dd>G+4 mixed-use</dd></div>
-          <div><dt>Scope</dt><dd>External finishing, painting, electrical &amp; facade lighting</dd></div>
-          <div><dt>Year</dt><dd><span class="tbc">TBC</span></dd></div>
+          <div><dt>Legal name</dt><dd>Star Angels Construction PLC</dd></div>
+          <div><dt>Founded</dt><dd>2016, Addis Ababa</dd></div>
+          <div><dt>Head office</dt><dd>Bole Road, Addis Ababa, Ethiopia</dd></div>
+          <div><dt>Disciplines</dt><dd>Structural &amp; civil construction; building finishing</dd></div>
+          <div><dt>Service area</dt><dd>Addis Ababa</dd></div>
+          <div><dt>Trade licence</dt><dd><span class="tbc">number</span></dd></div>
+          <div><dt>Contractor grade</dt><dd><span class="tbc">grade &amp; category</span></dd></div>
+          <div><dt>TIN / VAT</dt><dd><span class="tbc">numbers</span></dd></div>
+          <div><dt>Insurance</dt><dd><span class="tbc">cover &amp; insurer</span></dd></div>
+          <div><dt>Workforce</dt><dd><span class="tbc">staff &amp; crew numbers</span></dd></div>
         </dl>
       </div>
-      <div class="case__story">
-        <div class="story-row"><h3 class="d4"><small>01</small>Challenge</h3><p>The cooperative's G+4 mixed-use residential building needed external finishing, painting, electrical line installation and facade lighting completed to a high standard within an agreed schedule.</p></div>
-        <div class="story-row"><h3 class="d4"><small>02</small>Approach</h3><p>Star Angels carried out the external finishing, painting, and electrical and facade lighting work as one coordinated scope for the housing cooperative.</p></div>
-        <div class="story-row"><h3 class="d4"><small>03</small>Outcome</h3><p>The work was completed to a high standard within the agreed time limit, with the cooperative's leadership certifying Star Angels as capable and trustworthy for similar construction work.</p></div>
+      <div class="b">
+        <div class="eyebrow eyebrow--plain">Documentation available</div>
+        <ul class="docs">
+          <li><span class="tri"></span>Business registration &amp; trade licence</li>
+          <li><span class="tri"></span>Contractor licensing</li>
+          <li><span class="tri"></span>Insurance relevant to finishing scopes</li>
+          <li><span class="tri"></span>Delivered-project history</li>
+          <li><span class="tri"></span>Client references &amp; recommendation letters</li>
+        </ul>
+        <div class="cr__note">
+          <h3 class="h3" style="margin-bottom:1.6mm">Request the document set</h3>
+          <p style="font-size:7.6pt; line-height:1.55">info@starangelsconstruction.com<br>+251 913 790 984</p>
+        </div>
       </div>
     </div>
+    <div class="folio"><b>Company &amp; Credentials</b><span class="folio__n">18</span></div>
+  </div>
+</section>
 
-    <div class="case__quote">
-      <div class="case__quote-inner grid">
-        <div class="qmark">“</div>
-        <blockquote>Having completed the work with high quality and within the set time limit, we gladly certify that the company is capable and trustworthy for similar construction works.</blockquote>
-        <cite><b>Shifet Aduna</b><span>General Manager, Tsega Condominium House Cooperative Society</span></cite>
-        <p class="source">Source: Work Completion and Excellent Performance Certificate, Tsega Condominium House Cooperative Society (Tsega No. 2). English rendering of the original Amharic certificate.</p>
-      </div>
-      <div class="folio folio--light"><img class="folio__mark" src="../assets/logo/mark-white.png" alt="">Star Angels Construction PLC · Company Profile 2026<span class="folio__pg"><small>Featured Projects</small>15</span></div>
+<!-- ============================================================ 19 CONTACT -->
+<section class="sheet">
+  <div class="page">
+    <div class="bleed ct__img"><img src="../assets/photos/eaglehills-tower-c.jpg" alt="Eagle Hills tower, La Gare"></div>
+    <div class="ct__body">
+      <div class="eyebrow">07 · Contact</div>
+      <h2 class="hero">Bring us the building.</h2>
+      <p class="lead">Tell us the scope, structural or finishing, and we will help you plan it: access, safety, timeline and cost.</p>
+      <dl class="ct__list">
+        <div><dt>Call</dt><dd>+251 913 790 984<small>+251 924 451 560 · WhatsApp available</small></dd></div>
+        <div><dt>Email</dt><dd>info@starangelsconstruction.com</dd></div>
+        <div><dt>Web</dt><dd>starangelsconstruction.com</dd></div>
+        <div><dt>Office</dt><dd>Bole Road, Addis Ababa<small>Ethiopia</small></dd></div>
+        <div><dt>Follow</dt><dd>@starangelsconstruction<small>Instagram · Facebook</small></dd></div>
+      </dl>
     </div>
+    <div class="folio" style="right:99mm"><b>Contact</b><span class="folio__n">19</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 20 BACK COVER -->
+<section class="sheet ink">
+  <div class="page">
+    <img class="back__logo" src="../assets/logo/logo-white.png" alt="Star Angels Construction PLC">
+    <div class="back__line"><div class="eyebrow eyebrow--plain" style="justify-content:center">Construction &amp; Finishing · Addis Ababa · Since 2016</div></div>
+    <div class="back__foot"><span><b>starangelsconstruction.com</b></span><span>+251 913 790 984 · info@starangelsconstruction.com</span><span>Company Profile 2026</span></div>
   </div>
 </section>
 
