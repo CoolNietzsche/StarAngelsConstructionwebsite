@@ -1,0 +1,195 @@
+/*
+ * Star Angels Construction PLC: Company Profile print system
+ * ----------------------------------------------------------
+ * One stylesheet for every printed page. Brand tokens live in :root.
+ *
+ * Page mechanics
+ *   .sheet  the physical page the PDF prints (A4 + 3mm bleed by default)
+ *   .page   always the full bleed-size canvas; full-bleed art is placed at 0
+ *   .safe   the live area: trim edge + margin; all text sits inside it
+ * In "trim" mode (html.trim) the sheet is exactly A4 and .page shifts by
+ * -bleed, so the same markup renders an email/tender PDF without bleed.
+ */
+@import url("../../fonts/fonts.css");
+
+:root {
+  /* colour: print brand palette (see brand sheet for CMYK) */
+  --ink: #0e1114;          /* logo black, rich-black fields */
+  --graphite: #171a1d;     /* dark panels */
+  --signal: #dc000f;       /* Star Angels Red: sampled from the logo */
+  --signal-deep: #b0000c;  /* pressed red for small text on paper */
+  --paper: #f4f1eb;        /* page ground */
+  --mineral: #e6e1d8;      /* panels on paper */
+  --concrete: #63686c;     /* secondary text; the logo's tower grey */
+  --steel: #a3a8ab;        /* metadata on dark */
+  --rule: rgba(14, 17, 20, 0.18);
+  --rule-light: rgba(244, 241, 235, 0.22);
+
+  /* geometry */
+  --bleed: 3mm;
+  --tw: 210mm;             /* trim width  */
+  --th: 297mm;             /* trim height */
+  --m-top: 15mm;
+  --m-bottom: 17mm;
+  --m-in: 16mm;
+  --m-out: 16mm;
+  --gutter: 4.5mm;
+
+  /* type */
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: var(--body);
+  font-size: 8.6pt;
+  line-height: 1.55;
+  color: var(--ink);
+  font-feature-settings: "kern", "liga", "tnum" 0;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+
+@page { margin: 0; }
+
+/* -- sheet / page mechanics -------------------------------------------- */
+.sheet {
+  position: relative;
+  width: calc(var(--tw) + 2 * var(--bleed));
+  height: calc(var(--th) + 2 * var(--bleed));
+  overflow: hidden;
+  break-after: page;
+  background: var(--paper);
+}
+.sheet:last-child { break-after: auto; }
+.page {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(var(--tw) + 2 * var(--bleed));
+  height: calc(var(--th) + 2 * var(--bleed));
+  background: inherit;
+}
+html.trim .sheet { width: var(--tw); height: var(--th); }
+html.trim .page { left: calc(-1 * var(--bleed)); top: calc(-1 * var(--bleed)); }
+
+.safe {
+  position: absolute;
+  top: calc(var(--bleed) + var(--m-top));
+  bottom: calc(var(--bleed) + var(--m-bottom));
+  left: calc(var(--bleed) + var(--m-in));
+  right: calc(var(--bleed) + var(--m-out));
+}
+.bleed-fill { position: absolute; inset: 0; }
+
+.dark { background: var(--ink); color: var(--paper); }
+.sheet.dark { background: var(--ink); }
+
+/* screen preview: lay pages out like a proof */
+@media screen {
+  body { background: #2a2d30; padding: 24px 0 60px; }
+  .sheet { margin: 0 auto 24px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+}
+
+/* -- 12-column grid ------------------------------------------------------ */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
+
+/* -- photography --------------------------------------------------------- */
+.photo { position: relative; overflow: hidden; background: var(--graphite); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.caption {
+  display: flex; gap: 2.2mm; align-items: baseline;
+  margin-top: 2mm;
+  font-size: 6pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--concrete);
+}
+.caption b { color: var(--signal); font-weight: 800; }
+.dark .caption { color: var(--steel); }
+
+/* -- type system ---------------------------------------------------------- */
+.label {
+  font-family: var(--body);
+  font-size: 6.2pt; font-weight: 800; line-height: 1.3;
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.label--red { color: var(--signal); }
+.label--muted { color: var(--concrete); }
+.dark .label--muted { color: var(--steel); }
+
+.d1, .d2, .d3, .d4 {
+  font-family: var(--display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -.012em;
+}
+.d1 { font-size: 60pt; line-height: .86; }
+.d2 { font-size: 40pt; line-height: .88; }
+.d3 { font-size: 22pt; line-height: .95; font-weight: 600; letter-spacing: 0; }
+.d4 { font-size: 13pt; line-height: 1.02; font-weight: 600; letter-spacing: .01em; }
+.d1 em, .d2 em, .d3 em { font-style: normal; color: var(--signal); }
+.muted-line { color: var(--concrete); }
+.dark .muted-line { color: rgba(244,241,235,.55); }
+
+.lead { font-size: 10.5pt; line-height: 1.5; font-weight: 500; }
+.body p + p { margin-top: 2.4mm; }
+.small { font-size: 7pt; line-height: 1.5; color: var(--concrete); }
+.dark .small { color: var(--steel); }
+.num { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* -- graphic devices ------------------------------------------------------ */
+/* the inverted red triangle from the SA mark, used as the brand marker */
+.tri {
+  display: inline-block; width: 2.6mm; height: 2.2mm; flex: none;
+  background: var(--signal);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.tri--lg { width: 6mm; height: 5.1mm; }
+
+.rule { height: 0; border-top: .25mm solid var(--rule); }
+.dark .rule { border-color: var(--rule-light); }
+.rule--red { border-top: .6mm solid var(--signal); width: 14mm; }
+
+/* section marker: "03 ── SERVICES ······ COMPANY PROFILE 2026" */
+.marker {
+  display: flex; align-items: center; gap: 3mm;
+  font-size: 6.2pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--concrete);
+}
+.marker__num { color: var(--signal); }
+.marker__rule { width: 10mm; border-top: .25mm solid currentColor; opacity: .5; }
+.marker__end { margin-left: auto; font-weight: 700; letter-spacing: .16em; opacity: .75; }
+.dark .marker { color: var(--steel); }
+
+/* folio: running footer */
+.folio {
+  position: absolute;
+  left: calc(var(--bleed) + var(--m-in));
+  right: calc(var(--bleed) + var(--m-out));
+  bottom: calc(var(--bleed) + 8mm);
+  display: flex; align-items: center; gap: 3mm;
+  font-size: 5.8pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--concrete);
+}
+.folio__mark { height: 3.4mm; width: auto; }
+.folio__pg { margin-left: auto; font-family: var(--display); font-size: 9pt; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
+.folio__pg small { font-family: var(--body); font-size: 5.8pt; font-weight: 700; letter-spacing: .16em; color: var(--concrete); margin-right: 3mm; vertical-align: .4mm; }
+.folio__pg::before { content: ""; display: inline-block; width: 1.6mm; height: 1.4mm; margin-right: 1.6mm; background: var(--signal); clip-path: polygon(0 0,100% 0,50% 100%); vertical-align: .6mm; }
+.dark .folio, .folio--light { color: var(--steel); }
+.dark .folio__pg, .folio--light .folio__pg { color: var(--paper); }
+.dark .folio__pg small, .folio--light .folio__pg small { color: var(--steel); }
+
+/* fact table */
+.facts { display: grid; grid-template-columns: 1fr; }
+.facts > div { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; padding: 2.3mm 0; border-top: .25mm solid var(--rule); }
+.facts > div:last-child { border-bottom: .25mm solid var(--rule); }
+.facts dt { font-size: 5.8pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--concrete); padding-top: .5mm; }
+.facts dd { font-size: 8pt; line-height: 1.4; font-weight: 600; }
+
+/* placeholder: anything awaiting client confirmation is visibly marked */
+.tbc {
+  background: repeating-linear-gradient(-45deg, rgba(220,0,15,.07) 0 1.2mm, transparent 1.2mm 2.4mm);
+  outline: .25mm dashed var(--signal); outline-offset: .4mm;
+  color: var(--signal-deep);
+}
