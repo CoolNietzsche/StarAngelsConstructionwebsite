@@ -5,200 +5,213 @@
 <title>Star Angels Construction PLC: Brand Sheet</title>
 <link rel="stylesheet" href="styles/print.css">
 <style>
-:root { --tw: 297mm; --th: 210mm; --bleed: 0mm; --mt: 14mm; --mb: 14mm; --mx: 16mm; }
+/* Landscape A4, no bleed: coordinates are the trim page. */
+:root { --tw: 297mm; --th: 210mm; --bleed: 0mm; }
 
-/* page header & footer */
-.bs-top { position: absolute; top: 14mm; left: 16mm; right: 16mm; display: flex; align-items: center; justify-content: space-between; padding-bottom: 4mm; border-bottom: .25mm solid var(--rule); }
-.bs-top img { height: 6.4mm; }
-.bs-top .eyebrow { gap: 2.4mm; }
-.bs-foot { position: absolute; bottom: 9mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; font-size: 5.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mist); }
-.bs-foot b { color: var(--ink); font-family: var(--display); font-weight: 500; font-size: 9pt; letter-spacing: .06em; }
-.bs-title { position: absolute; top: 30mm; left: 16mm; width: 80mm; }
-.bs-title .h1 { margin-top: 5mm; font-size: 34pt; }
-.bs-title .lead { margin-top: 5mm; font-size: 9.6pt; }
-.label { font-size: 5.8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--concrete); }
-.note { font-size: 7pt; line-height: 1.55; color: var(--text); }
-.note b { color: var(--ink); font-weight: 700; }
+.bs-head { left: 16mm; right: 16mm; top: 13mm; display: flex; justify-content: space-between; align-items: center; }
+.bs-head img { height: 6.2mm; }
+.bs-foot { left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; align-items: center; font: 800 5.6pt/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.bs-foot b { font: 800 italic 11pt/1 var(--display); letter-spacing: .02em; color: #fff; }
+.bs-title { left: 16mm; top: 32mm; width: 92mm; }
+.bs-title .h1 { margin-top: 6mm; font-size: 44pt; }
+.bs-title .lead { margin-top: 5mm; font-size: 9.4pt; line-height: 1.5; }
+.note { font-size: 6.8pt; line-height: 1.5; }
 
-/* ========== page 1: identity & colour ========== */
-.logo-main { position: absolute; left: 110mm; right: 16mm; top: 30mm; height: 62mm; background: #fff; display: flex; align-items: center; justify-content: center; }
-.logo-main .cs { position: relative; padding: 7mm; outline: .25mm dashed rgba(220,0,15,.5); outline-offset: 0; }
-.logo-main .cs img { width: 104mm; display: block; }
-.logo-main .cs::before, .logo-main .cs::after { content: "x"; position: absolute; font-size: 6pt; font-weight: 700; color: var(--red); }
-.logo-main .cs::before { left: 2.4mm; top: 50%; transform: translateY(-50%); }
-.logo-main .cs::after { top: 1.4mm; left: 50%; transform: translateX(-50%); }
-.logo-main .label { position: absolute; left: 5mm; top: 4.4mm; }
-.logo-row { position: absolute; left: 110mm; right: 16mm; top: 96mm; height: 30mm; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4mm; }
-.logo-row > div { position: relative; display: flex; align-items: center; justify-content: center; }
-.logo-row .label { position: absolute; left: 4mm; top: 3.4mm; }
-.logo-row .dk { background: var(--ink); }
-.logo-row .dk .label { color: var(--mist); }
-.logo-row .lt { background: #fff; }
-.logo-rules { position: absolute; left: 16mm; width: 80mm; top: 84mm; }
-.logo-rules li { display: grid; grid-template-columns: 5mm 1fr; padding: 1.8mm 0 2mm; border-top: .25mm solid var(--rule); font-size: 7pt; line-height: 1.5; }
-.logo-rules li:last-child { border-bottom: .25mm solid var(--rule); }
-.logo-rules li .tri { margin-top: 1.2mm; width: 2.2mm; height: 1.9mm; }
-
-.chips { position: absolute; left: 16mm; right: 16mm; top: 136mm; bottom: 22mm; display: grid; grid-template-columns: 1.6fr 1.3fr 1.1fr 1fr 1fr .8fr; gap: 0; }
-.chip { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 3.4mm 3.6mm 3.2mm; }
-.chip h4 { font-family: var(--display); font-weight: 500; font-size: 12pt; line-height: 1; text-transform: uppercase; letter-spacing: .02em; }
-.chip h4 small { display: block; margin-top: 1.2mm; font-family: var(--sans); font-size: 5.6pt; font-weight: 700; letter-spacing: .16em; opacity: .7; }
-.chip dl { display: grid; grid-template-columns: 8mm 1fr; font-size: 5.8pt; line-height: 1.55; font-variant-numeric: tabular-nums; }
-.chip dt { font-weight: 700; opacity: .65; letter-spacing: .08em; }
+/* ================= page 1: identity & colour ================= */
+.lg-main { left: 120mm; right: 16mm; top: 30mm; height: 62mm; background: #fff; display: flex; align-items: center; justify-content: center; clip-path: polygon(6mm 0, 100% 0, calc(100% - 6mm) 100%, 0 100%); }
+.lg-main .cs { position: relative; padding: 7mm; outline: .25mm dashed rgba(220,0,15,.6); }
+.lg-main .cs img { width: 98mm; }
+.lg-main .cs::before { content: "x"; position: absolute; left: 2.2mm; top: 50%; transform: translateY(-50%); font: 800 6pt/1 var(--sans); color: var(--red); }
+.lg-main .cs::after { content: "x"; position: absolute; top: 1.2mm; left: 50%; transform: translateX(-50%); font: 800 6pt/1 var(--sans); color: var(--red); }
+.lg-main .label { position: absolute; left: 10mm; top: 5mm; }
+.lg-row { left: 120mm; right: 16mm; top: 96mm; height: 26mm; display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 3mm; }
+.lg-row > div { position: relative; display: flex; align-items: center; justify-content: center; clip-path: polygon(3mm 0, 100% 0, calc(100% - 3mm) 100%, 0 100%); }
+.lg-row .label { position: absolute; left: 6mm; top: 3.2mm; font-size: 5.2pt; }
+.lg-row .r { background: var(--red); }
+.lg-row .r .label { color: rgba(255,255,255,.8); }
+.lg-row .w { background: #fff; }
+.lg-row .k { background: #1d2126; }
+.lg-rules { left: 16mm; width: 92mm; top: 92mm; }
+.lg-rules li { display: grid; grid-template-columns: 8mm 1fr; padding: 2mm 0 2.2mm; border-top: .25mm solid var(--line-light); font-size: 7pt; line-height: 1.45; color: rgba(255,255,255,.78); }
+.lg-rules li:last-child { border-bottom: .25mm solid var(--line-light); }
+.lg-rules li b { color: #fff; }
+.lg-rules .tick { margin-top: .8mm; width: 5mm; height: 2.4mm; background: repeating-linear-gradient(-78deg, var(--red) 0 .9mm, transparent .9mm 1.8mm); }
+.chips { left: 0; right: 0; top: 140mm; height: 50mm; }
+.chip { position: absolute; top: 0; bottom: 0; padding: 4.4mm 0 4mm; display: flex; flex-direction: column; justify-content: space-between; }
+.chip > * { margin-left: 14mm; }
+.chip h4 { font: 800 17pt/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.chip h4 small { display: block; margin-top: 1.4mm; font: 800 5.4pt/1.3 var(--sans); letter-spacing: .16em; opacity: .72; }
+.chip dl { display: grid; grid-template-columns: 9mm 1fr; font-size: 5.8pt; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.chip dt { font-weight: 800; letter-spacing: .1em; opacity: .62; }
 .chip dd { font-weight: 600; }
-.c-paper { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 .25mm var(--rule); }
-.c-stone { background: var(--stone); color: var(--ink); }
-.c-ink { background: var(--ink); color: var(--paper); }
-.c-concrete { background: var(--concrete); color: var(--paper); }
-.c-mist { background: var(--mist); color: var(--ink); }
-.c-red { background: var(--red); color: #fff; }
+.c1 { left: 0; width: 94mm; background: var(--red); color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 10.6mm) 100%, 0 100%); }
+.c1 > * { margin-left: 16mm; }
+.c1 h4 { font-size: 30pt; font-style: italic; }
+.c2 { left: 86mm; width: 74mm; background: #000; color: #fff; clip-path: polygon(10.6mm 0, 100% 0, calc(100% - 10.6mm) 100%, 0 100%); }
+.c3 { left: 152mm; width: 58mm; background: var(--paper); color: var(--ink); clip-path: polygon(10.6mm 0, 100% 0, calc(100% - 10.6mm) 100%, 0 100%); }
+.c4 { left: 202mm; width: 50mm; background: var(--steel); color: var(--ink); clip-path: polygon(10.6mm 0, 100% 0, calc(100% - 10.6mm) 100%, 0 100%); }
+.c5 { left: 244mm; right: 0; background: var(--red-deep); color: #fff; clip-path: polygon(10.6mm 0, 100% 0, 100% 100%, 0 100%); }
+.chips-note { right: 16mm; top: 133mm; font: 700 5.6pt/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 
-/* ========== page 2: type, layout, devices ========== */
-.spec-col { position: absolute; left: 110mm; right: 16mm; top: 30mm; }
-.spec { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; align-items: baseline; padding: 1.9mm 0 2.2mm; border-top: .25mm solid var(--rule); }
-.spec:last-child { border-bottom: .25mm solid var(--rule); }
-.spec__meta { font-size: 5.8pt; line-height: 1.5; color: var(--concrete); }
-.spec__meta b { display: block; font-size: 6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-bottom: .6mm; }
-.spec .hero { font-size: 36pt; }
-.spec .h1 { font-size: 24pt; }
-.layout { position: absolute; left: 16mm; width: 80mm; top: 94mm; display: grid; grid-template-columns: 33mm 1fr; gap: 5mm; }
-.pagemap { position: relative; width: 33mm; aspect-ratio: 210 / 297; background: #fff; box-shadow: 0 0 0 .25mm var(--rule); }
-.pagemap__live { position: absolute; top: calc(18 / 297 * 100%); bottom: calc(20 / 297 * 100%); left: calc(18 / 210 * 100%); right: calc(18 / 210 * 100%); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(5 / 174 * 100%); box-shadow: 0 0 0 .2mm rgba(220,0,15,.7); }
-.pagemap__live i { background: rgba(220,0,15,.08); }
-.specs-list div { display: flex; justify-content: space-between; gap: 2mm; padding: 1.25mm 0; border-top: .25mm solid var(--rule); font-size: 6.2pt; }
-.specs-list div:last-child { border-bottom: .25mm solid var(--rule); }
-.specs-list span:first-child { color: var(--concrete); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 5.6pt; }
-.specs-list span:last-child { font-weight: 600; color: var(--ink); text-align: right; }
-.devices { position: absolute; left: 16mm; right: 16mm; bottom: 22mm; height: 33mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
-.device { background: #fff; padding: 3.6mm 4mm; display: flex; flex-direction: column; justify-content: space-between; }
-.device .demo { flex: 1; display: flex; align-items: center; }
-.device .note { font-size: 6.4pt; }
+/* ================= page 2: type & devices ================= */
+.specs { left: 120mm; right: 16mm; top: 28mm; }
+.spec { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; align-items: baseline; padding: 2.2mm 0 2.6mm; border-top: .25mm solid var(--line); }
+.spec:last-child { border-bottom: .25mm solid var(--line); }
+.spec .meta { font-size: 5.8pt; line-height: 1.5; color: #6b7176; }
+.spec .meta b { display: block; margin-bottom: .6mm; font: 800 6pt/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.dv { left: 0; right: 0; bottom: 0; height: 64mm; background: var(--ink); --rise: 9mm; }
+.dv-row { left: 16mm; right: 16mm; bottom: 20mm; height: 38mm; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 6mm; }
+.dv-row > div { display: flex; flex-direction: column; border-top: .5mm solid var(--red); padding-top: 2.6mm; }
+.dv-row .label { color: #fff; }
+.dv-row .demo { flex: 1; display: flex; align-items: center; }
+.dv-row .note { color: rgba(255,255,255,.7); }
+.angle { position: relative; width: 30mm; height: 16mm; background: var(--red); clip-path: polygon(3.4mm 0, 100% 0, calc(100% - 3.4mm) 100%, 0 100%); }
+.angle span { position: absolute; left: 7mm; top: 4mm; font: 800 italic 14pt/1 var(--display); color: #fff; }
+.layout { left: 16mm; width: 92mm; top: 99mm; display: grid; grid-template-columns: 24mm 1fr; gap: 6mm; }
+.pagemap { position: relative; width: 24mm; aspect-ratio: 210 / 297; background: #fff; box-shadow: 0 0 0 .25mm var(--line); overflow: hidden; }
+.pagemap .live { position: absolute; top: calc(18 / 297 * 100%); bottom: calc(18 / 297 * 100%); left: calc(18 / 210 * 100%); right: calc(18 / 210 * 100%); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(5 / 174 * 100%); box-shadow: 0 0 0 .2mm rgba(220,0,15,.7); }
+.pagemap .live i { background: rgba(220,0,15,.08); }
+.pagemap .cut { position: absolute; inset: 0; background: rgba(11,13,16,.88); clip-path: polygon(62% 0, 100% 0, 100% 100%, 32% 100%); }
+.slist div { display: flex; justify-content: space-between; gap: 2mm; padding: .95mm 0; border-top: .25mm solid var(--line); font-size: 6.4pt; }
+.slist div:last-child { border-bottom: .25mm solid var(--line); }
+.slist span:first-child { font: 800 5.4pt/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #6b7176; }
+.slist span:last-child { font-weight: 600; color: var(--ink); text-align: right; }
 
-/* ========== page 3: photography & application ========== */
-.ph-row { position: absolute; left: 110mm; right: 16mm; top: 30mm; height: 76mm; display: grid; grid-template-columns: 1fr 1fr 1fr .78fr; gap: 3mm; }
-.ph-row figure { display: flex; flex-direction: column; min-height: 0; }
-.ph-row .ph { flex: 1; min-height: 0; }
-.ph-row .cap { margin-top: 1.8mm; font-size: 5.8pt; }
-.dos { position: absolute; left: 16mm; width: 80mm; top: 96mm; }
-.dos li { display: grid; grid-template-columns: 6mm 1fr; padding: 2.1mm 0 2.3mm; border-top: .25mm solid var(--rule); font-size: 7pt; line-height: 1.45; }
-.dos li:last-child { border-bottom: .25mm solid var(--rule); }
-.dos li span { font-weight: 800; color: var(--ink); }
+/* ================= page 3: photography & application ================= */
+.ph-a { left: 120mm; top: 28mm; width: 66mm; height: 82mm; --lean: 17.4mm; }
+.ph-b { left: 168.6mm; top: 28mm; width: 66mm; height: 82mm; clip-path: polygon(17.4mm 0, 100% 0, calc(100% - 17.4mm) 100%, 0 100%); }
+.ph-c { left: 217.2mm; right: 0; top: 28mm; height: 82mm; --lean: 17.4mm; }
+.ph-cap { position: absolute; top: 114mm; font: 800 5.6pt/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.ph-cap b { color: #fff; }
+.dos { left: 16mm; width: 92mm; top: 92mm; }
+.dos li { display: grid; grid-template-columns: 8mm 1fr; padding: 1.8mm 0 2mm; border-top: .25mm solid var(--line-light); font-size: 7pt; line-height: 1.45; color: rgba(255,255,255,.8); }
+.dos li:last-child { border-bottom: .25mm solid var(--line-light); }
+.dos li span { font: 800 italic 10pt/1 var(--display); color: #fff; }
 .dos li.no span { color: var(--red); }
-.apps { position: absolute; left: 110mm; right: 16mm; top: 122mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.2mm; align-items: start; }
-.apps figure { display: flex; flex-direction: column; }
-.apps img { width: 100%; aspect-ratio: 210 / 297; object-fit: cover; box-shadow: 0 1.2mm 3mm rgba(14,17,20,.16), 0 0 0 .2mm rgba(14,17,20,.08); }
-.apps .cap { font-size: 5.8pt; margin-top: 2mm; }
-.apps-label { position: absolute; left: 110mm; top: 115mm; }
+.apps-band { left: 0; right: 0; bottom: 0; height: 74mm; background: var(--red); --rise: 9mm; }
+.apps { left: 120mm; right: 16mm; bottom: 17mm; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.apps img { width: 100%; aspect-ratio: 210 / 297; object-fit: cover; box-shadow: 0 1.4mm 3.4mm rgba(0,0,0,.35); }
+.apps figcaption { margin-top: 1.8mm; font: 800 5.2pt/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.apps figcaption b { font: 800 italic 8pt/1 var(--display); color: var(--ink); margin-right: 1mm; }
+.apps-title { left: 16mm; bottom: 30mm; width: 96mm; }
+.apps-title .h1 { margin-top: 4mm; font-size: 34pt; color: #fff; }
+.apps-title .h1 em { color: var(--ink); }
+.apps-title .mark::before { background: repeating-linear-gradient(-78deg, #fff 0 1.1mm, transparent 1.1mm 2.2mm); }
 </style>
 </head>
 <body>
 
 <!-- ================================================================ PAGE 1 -->
-<section class="sheet">
-  <div class="page">
-    <div class="bs-top"><img src="../assets/logo/logo-dark.png" alt="Star Angels Construction PLC"><div class="eyebrow eyebrow--plain">Brand Sheet · Print Edition · v2.0</div></div>
-    <div class="bs-title">
-      <div class="eyebrow">01 · Identity &amp; colour</div>
-      <h1 class="h1">Quiet confidence, one precise red.</h1>
-      <p class="lead">The logo carries the brand's energy. Everything around it stays calm: clean paper, one ink, real photography, and red used only as a signal.</p>
+<section class="sheet ink">
+  <div class="page survey">
+    <div class="abs bs-head"><img src="../assets/logo/logo-white.png" alt="Star Angels Construction PLC"><span class="tab">Brand sheet <b>v3.0</b></span></div>
+    <div class="abs bs-title">
+      <div class="mark"><i>01</i> Identity &amp; colour</div>
+      <h1 class="h1">Red, set hard <em>against black.</em></h1>
+      <p class="lead">The brand is drawn from the logo itself: a heavy, forward-leaning wordmark, a roof-pitched A and one precise red. We use them with conviction.</p>
     </div>
-
-    <div class="logo-main"><span class="label">Primary lockup</span><div class="cs"><img src="../assets/logo/logo-dark.png" alt="Primary logo"></div></div>
-    <div class="logo-row">
-      <div class="dk"><span class="label">Reverse</span><img src="../assets/logo/logo-white.png" alt="Reverse logo" style="width:72%"></div>
-      <div class="lt"><span class="label">Mark</span><img src="../assets/logo/mark-dark.png" alt="SA mark" style="height:12mm"></div>
-      <div class="dk"><span class="label">Mark · reverse</span><img src="../assets/logo/mark-white.png" alt="SA mark reverse" style="height:12mm"></div>
-    </div>
-    <ul class="logo-rules">
-      <li><span class="tri"></span><span><b class="strong">Clear space</b> equals x, the height of the red triangle, on every side.</span></li>
-      <li><span class="tri"></span><span><b class="strong">Minimum size</b>: lockup 40 mm wide; mark 8 mm wide.</span></li>
-      <li><span class="tri"></span><span>Full-colour lockup on paper and white; reverse lockup on Ink or dark photography only.</span></li>
-      <li><span class="tri"></span><span>Never recolour, stretch, outline, add effects or place on a busy part of an image.</span></li>
-      <li><span class="tri"></span><span class="tbc">Vector master (SVG, AI or PDF) needed for final print.</span></li>
+    <ul class="abs lg-rules">
+      <li><span class="tick"></span><span><b>Clear space</b> equals x, the height of the red triangle, on every side.</span></li>
+      <li><span class="tick"></span><span><b>Minimum size</b>: lockup 40 mm wide; mark 8 mm wide.</span></li>
+      <li><span class="tick"></span><span><b>Full colour</b> on white or Paper; <b>reverse</b> on Ink, Red or dark photography.</span></li>
+      <li><span class="tick"></span><span><b>Never</b> recolour, stretch, outline or add effects to the logo.</span></li>
+      <li><span class="tick"></span><span class="tbc">Vector master (SVG, AI or PDF) needed for final print.</span></li>
     </ul>
-
-    <div class="chips">
-      <div class="chip c-paper"><h4>Paper<small>Page ground · ~60%</small></h4><dl><dt>HEX</dt><dd>#FAF9F6</dd><dt>RGB</dt><dd>250 249 246</dd><dt>CMYK</dt><dd>0 0 2 2</dd></dl></div>
-      <div class="chip c-ink"><h4>Ink<small>Type · dark pages · ~25%</small></h4><dl><dt>HEX</dt><dd>#0E1114</dd><dt>RGB</dt><dd>14 17 20</dd><dt>CMYK</dt><dd>60 40 40 100</dd></dl></div>
-      <div class="chip c-stone"><h4>Stone<small>Panels · ~8%</small></h4><dl><dt>HEX</dt><dd>#EFEBE4</dd><dt>RGB</dt><dd>239 235 228</dd><dt>CMYK</dt><dd>0 2 5 6</dd></dl></div>
-      <div class="chip c-concrete"><h4>Concrete<small>Labels</small></h4><dl><dt>HEX</dt><dd>#6B7176</dd><dt>RGB</dt><dd>107 113 118</dd><dt>CMYK</dt><dd>9 4 0 54</dd></dl></div>
-      <div class="chip c-mist"><h4>Mist<small>On dark</small></h4><dl><dt>HEX</dt><dd>#A9AEB1</dd><dt>RGB</dt><dd>169 174 177</dd><dt>CMYK</dt><dd>5 2 0 31</dd></dl></div>
-      <div class="chip c-red"><h4>Red<small>Signal · max 2%</small></h4><dl><dt>HEX</dt><dd>#DC000F</dd><dt>CMYK</dt><dd>0 100 93 14</dd><dt>PMS</dt><dd>485 C*</dd></dl></div>
+    <div class="abs lg-main"><span class="label">Primary lockup</span><div class="cs"><img src="../assets/logo/logo-dark.png" alt="Primary logo"></div></div>
+    <div class="abs lg-row">
+      <div class="r"><span class="label">Reverse on red</span><img src="../assets/logo/logo-white.png" alt="Reverse logo on red" style="width:72%"></div>
+      <div class="w"><span class="label">Mark</span><img src="../assets/logo/mark-dark.png" alt="SA mark" style="height:11mm"></div>
+      <div class="k"><span class="label" style="color:var(--steel)">Mark · reverse</span><img src="../assets/logo/mark-white.png" alt="SA mark reverse" style="height:11mm"></div>
     </div>
-    <div class="bs-foot"><span>Star Angels Construction PLC · Brand Sheet · *Nearest Pantone; confirm on press proof</span><b>01</b></div>
+    <div class="abs chips-note">Swatches cut at the 12° Angle · *nearest Pantone, confirm on press proof</div>
+    <div class="abs chips">
+      <div class="chip c1"><h4>Red<small>Signature · fields, tabs, emphasis</small></h4><dl><dt>HEX</dt><dd>#DC000F</dd><dt>RGB</dt><dd>220 0 15</dd><dt>CMYK</dt><dd>0 100 93 14</dd><dt>PMS</dt><dd>485 C*</dd></dl></div>
+      <div class="chip c2"><h4>Ink<small>Dark pages · type</small></h4><dl><dt>HEX</dt><dd>#0B0D10</dd><dt>RGB</dt><dd>11 13 16</dd><dt>CMYK</dt><dd>60 40 40 100</dd></dl></div>
+      <div class="chip c3"><h4>Paper<small>Light pages</small></h4><dl><dt>HEX</dt><dd>#F4F2EE</dd><dt>RGB</dt><dd>244 242 238</dd><dt>CMYK</dt><dd>0 1 2 4</dd></dl></div>
+      <div class="chip c4"><h4>Steel<small>Labels</small></h4><dl><dt>HEX</dt><dd>#8B9297</dd><dt>RGB</dt><dd>139 146 151</dd><dt>CMYK</dt><dd>8 3 0 41</dd></dl></div>
+      <div class="chip c5"><h4>Red deep<small>Shade only</small></h4><dl><dt>HEX</dt><dd>#A8000B</dd><dt>CMYK</dt><dd>0 100 93 34</dd></dl></div>
+    </div>
+    <div class="abs bs-foot"><span>Star Angels Construction PLC · Brand sheet</span><b>01</b></div>
   </div>
 </section>
 
 <!-- ================================================================ PAGE 2 -->
 <section class="sheet">
   <div class="page">
-    <div class="bs-top"><img src="../assets/logo/logo-dark.png" alt="Star Angels Construction PLC"><div class="eyebrow eyebrow--plain">Brand Sheet · Print Edition · v2.0</div></div>
-    <div class="bs-title">
-      <div class="eyebrow">02 · Typography &amp; layout</div>
-      <h1 class="h1">Condensed headlines, quiet text.</h1>
-      <p class="lead">Barlow Condensed gives headlines the height of a tower. Manrope keeps the reading calm. One tone of ink and a generous grid do the rest.</p>
+    <div class="abs bs-head"><img src="../assets/logo/logo-dark.png" alt="Star Angels Construction PLC"><span class="tab tab--ink">Brand sheet <b>v3.0</b></span></div>
+    <div class="abs bs-title">
+      <div class="mark"><i>02</i> Typography &amp; devices</div>
+      <h1 class="h1" style="font-size:38pt">Poster-size type. <em>One angle.</em></h1>
+      <p class="lead">Heavy Barlow Condensed gives headlines the scale of a building; its italic carries the word that matters. Manrope keeps the reading calm.</p>
     </div>
-    <div class="spec-col">
-      <div class="spec"><div class="spec__meta"><b>Hero</b>Barlow Condensed Medium<br>48–60 pt · 0.9 leading · caps</div><div class="hero">Built and finished.</div></div>
-      <div class="spec"><div class="spec__meta"><b>Headline</b>Barlow Condensed Medium<br>32–38 pt · 0.93 · caps</div><div class="h1">Finishing at height.</div></div>
-      <div class="spec"><div class="spec__meta"><b>Title</b>Barlow Condensed SemiBold<br>11.5 pt · +2% · caps</div><div class="h3">High-rise painting</div></div>
-      <div class="spec"><div class="spec__meta"><b>Lead</b>Manrope Light<br>10.5–12.5 pt · 1.48</div><p class="lead" style="font-size:10pt">Painting, glazing and facade work planned around access, weather and occupancy.</p></div>
-      <div class="spec"><div class="spec__meta"><b>Body</b>Manrope Regular<br>8.6 pt · 1.65</div><p style="max-width:130mm; font-size:8pt; line-height:1.55">Our crews deliver foundations, reinforcement, formwork and concrete, then return for the high-rise painting, glazing and facade work that makes the building's first impression.</p></div>
-      <div class="spec"><div class="spec__meta"><b>Eyebrow &amp; numerals</b>Manrope Bold 6.3 pt +22%<br>Barlow Condensed Light</div><div style="display:flex; align-items:baseline; gap:10mm"><span class="eyebrow">Selected projects</span><span class="numeral" style="font-size:24pt">22<span style="font-size:11pt; letter-spacing:.1em"> DAYS</span></span></div></div>
-    </div>
-    <div class="layout">
-      <div class="pagemap"><div class="pagemap__live"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="specs-list">
+    <div class="abs layout">
+      <div class="pagemap"><div class="live"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cut"></div></div>
+      <div class="slist">
         <div><span>Format</span><span>A4 portrait</span></div>
         <div><span>Bleed</span><span>3 mm</span></div>
-        <div><span>Margins</span><span>18 / 18 / 20 mm</span></div>
-        <div><span>Grid</span><span>12 col · 5 mm</span></div>
-        <div><span>Folio</span><span>9 mm from trim</span></div>
-        <div><span>Type</span><span>OFL, embedded</span></div>
+        <div><span>Margins</span><span>18 mm all round</span></div>
+        <div><span>Grid</span><span>12 col · 5 mm gutter</span></div>
+        <div><span>The Angle</span><span>12° (lean = 0.21 × height)</span></div>
+        <div><span>Grounds</span><span>Ink · Paper · Red</span></div>
+        <div><span>Fonts</span><span>OFL, embedded</span></div>
       </div>
     </div>
-    <div class="devices">
-      <div class="device"><span class="label">Signal rule</span><div class="demo"><span class="eyebrow">Services</span></div><p class="note">From the red rules either side of "Construction PLC". Opens every section label.</p></div>
-      <div class="device"><span class="label">Triangle</span><div class="demo"><span class="tri" style="width:7mm;height:6mm"></span></div><p class="note">From the SA mark. Lists and checkpoints only. Never decorative.</p></div>
-      <div class="device"><span class="label">Light numerals</span><div class="demo"><span class="numeral" style="font-size:34pt">03</span></div><p class="note">Section numbers and proof points, in Barlow Condensed Light.</p></div>
-      <div class="device"><span class="label">To be confirmed</span><div class="demo"><span class="tbc" style="font-size:8pt">licence number</span></div><p class="note">Unconfirmed facts stay visibly marked until supplied. Nothing is invented.</p></div>
+    <div class="abs specs">
+      <div class="spec"><div class="meta"><b>Mega</b>Barlow Condensed ExtraBold<br>76–104 pt · 0.82 · caps</div><div class="mega" style="font-size:46pt">Built and <em>finished.</em></div></div>
+      <div class="spec"><div class="meta"><b>Headline</b>ExtraBold + ExtraBold Italic<br>40–56 pt · 0.87 · caps</div><div class="h1" style="font-size:28pt">Finishing <em>at height.</em></div></div>
+      <div class="spec"><div class="meta"><b>Title</b>Barlow Condensed Bold<br>11–13 pt · caps</div><div class="h3">High-rise painting</div></div>
+      <div class="spec"><div class="meta"><b>Lead</b>Manrope Regular<br>9.5–13 pt · 1.45</div><p class="lead" style="font-size:10pt">Painting, glazing and facade work planned around access, weather and occupancy.</p></div>
+      <div class="spec"><div class="meta"><b>Body</b>Manrope Regular<br>8.8 pt · 1.6</div><p style="font-size:8pt; line-height:1.55">Our crews deliver foundations, reinforcement, formwork and concrete, then return for the painting, glazing and facade work.</p></div>
+      <div class="spec"><div class="meta"><b>Numerals</b>ExtraBold · outline<br>or red italic</div><div style="display:flex; align-items:baseline; gap:8mm"><span class="num outline" style="font-size:32pt">03</span><span class="num" style="font-size:32pt; font-style:italic; color:var(--red)">22</span><span class="num" style="font-size:32pt; color:var(--ink)">06</span></div></div>
     </div>
-    <div class="bs-foot"><span>Star Angels Construction PLC · Brand Sheet</span><b>02</b></div>
+    <div class="abs dv cut-t"></div>
+    <div class="abs dv-row">
+      <div><span class="label">The Angle</span><div class="demo"><div class="angle"><span>12°</span></div></div><p class="note">From the wordmark's lean. Every photo cut, band and tab uses it.</p></div>
+      <div><span class="label">Tab</span><div class="demo"><span class="tab">Project <b>01</b></span></div><p class="note">Labels, roles and project numbers. Red, Ink or white.</p></div>
+      <div><span class="label">Slash mark</span><div class="demo"><span class="mark" style="color:#fff"><i>02</i> Services</span></div><p class="note">Opens every section label and folio.</p></div>
+      <div><span class="label">Emphasis</span><div class="demo"><span class="h1" style="font-size:24pt; color:#fff">One <em>team.</em></span></div><p class="note">One phrase per headline, in red italic. Ink on red pages.</p></div>
+      <div><span class="label">To be confirmed</span><div class="demo"><span class="tbc" style="font-size:8pt; color:#ff6b74">licence number</span></div><p class="note">Unconfirmed facts stay marked until supplied. Nothing is invented.</p></div>
+    </div>
+    <div class="abs bs-foot"><span>Star Angels Construction PLC · Brand sheet</span><b>02</b></div>
   </div>
 </section>
 
 <!-- ================================================================ PAGE 3 -->
-<section class="sheet">
-  <div class="page">
-    <div class="bs-top"><img src="../assets/logo/logo-dark.png" alt="Star Angels Construction PLC"><div class="eyebrow eyebrow--plain">Brand Sheet · Print Edition · v2.0</div></div>
-    <div class="bs-title">
-      <div class="eyebrow">03 · Photography &amp; application</div>
-      <h1 class="h1">Real work, shown honestly.</h1>
-      <p class="lead">Every photograph is a Star Angels site, crew or building, graded the same way: clean whites, neutral balance, crisp detail.</p>
+<section class="sheet ink">
+  <div class="page survey">
+    <div class="abs bs-head"><img src="../assets/logo/logo-white.png" alt="Star Angels Construction PLC"><span class="tab">Brand sheet <b>v3.0</b></span></div>
+    <div class="abs bs-title">
+      <div class="mark"><i>03</i> Photography &amp; application</div>
+      <h1 class="h1">Real work, <em>cut sharp.</em></h1>
+      <p class="lead">Every photograph is a Star Angels site, crew or building, graded the same way and cut at the Angle. Portraits run in one 3:4 monochrome frame.</p>
     </div>
-    <div class="ph-row">
-      <figure><div class="ph"><img src="../assets/photos/piassa-rope.jpg" alt="Rope-access painting, Piassa"></div><figcaption class="cap"><b>Craft</b> · work in progress</figcaption></figure>
-      <figure><div class="ph"><img src="../assets/photos/eaglehills-tower.jpg" alt="Eagle Hills tower"></div><figcaption class="cap"><b>Buildings</b> · finished, in daylight</figcaption></figure>
-      <figure><div class="ph"><img src="../assets/photos/dmc-formwork.jpg" alt="Formwork crew, DMC"></div><figcaption class="cap"><b>Crews</b> · in PPE, on task</figcaption></figure>
-      <figure><div class="ph"><img src="../assets/photos/portrait-birhanu.jpg" alt="Birhanu Abate portrait"></div><figcaption class="cap"><b>People</b> · 3:4, monochrome</figcaption></figure>
-    </div>
-    <ul class="dos">
+    <ul class="abs dos">
       <li><span>+</span>Real Star Angels projects, crews and people only.</li>
-      <li><span>+</span>One grade on every photo; portraits in one 3:4 monochrome crop.</li>
-      <li><span>+</span>Photos run unobstructed, edge to edge where possible.</li>
+      <li><span>+</span>One grade on every photo: neutral balance, clean whites, crisp detail.</li>
+      <li><span>+</span>Big and bold: full bleed, or cut at the 12° Angle.</li>
       <li><span>+</span>Supply camera originals, never WhatsApp or web copies.</li>
       <li class="no"><span>–</span>No AI-generated or stock imagery shown as Star Angels work.</li>
-      <li class="no"><span>–</span>No filters, heavy overlays, watermarks or date stamps.</li>
     </ul>
-    <div class="label apps-label">Applied · Company Profile 2026</div>
-    <div class="apps">
-      <figure><img src="../output/previews/profile-01.jpg" alt="Profile cover"><figcaption class="cap"><b>01</b> Cover</figcaption></figure>
-      <figure><img src="../output/previews/profile-04.jpg" alt="About page"><figcaption class="cap"><b>04</b> About</figcaption></figure>
-      <figure><img src="../output/previews/profile-05.jpg" alt="Section divider"><figcaption class="cap"><b>05</b> Divider</figcaption></figure>
-      <figure><img src="../output/previews/profile-10.jpg" alt="Project page"><figcaption class="cap"><b>10</b> Project</figcaption></figure>
-      <figure><img src="../output/previews/profile-16.jpg" alt="Clients page"><figcaption class="cap"><b>16</b> Clients</figcaption></figure>
+    <div class="img ph-a cut-r"><img src="../assets/photos/piassa-finished-b.jpg" alt="Finished Piassa blocks"></div>
+    <div class="img ph-b"><img src="../assets/photos/anbessa-tower-b.jpg" alt="Anbessa tower"></div>
+    <div class="img ph-c cut-l"><img src="../assets/photos/dmc-site.jpg" alt="DMC site"></div>
+    <div class="ph-cap" style="left:122mm"><b>Buildings</b> · finished</div>
+    <div class="ph-cap" style="left:176mm"><b>Craft</b> · in progress</div>
+    <div class="ph-cap" style="left:230mm"><b>Sites</b> · scale &amp; crews</div>
+    <div class="abs apps-band cut-t"></div>
+    <div class="abs apps-title">
+      <div class="mark" style="color:#fff">Applied</div>
+      <h2 class="h1">Company profile <em>2026.</em></h2>
     </div>
-    <div class="bs-foot"><span>Star Angels Construction PLC · Brand Sheet</span><b>03</b></div>
+    <div class="abs apps">
+      <figure><img src="../output/previews/profile-01.jpg" alt="Profile cover"><figcaption><b>01</b>Cover</figcaption></figure>
+      <figure><img src="../output/previews/profile-05.jpg" alt="Section divider"><figcaption><b>05</b>Divider</figcaption></figure>
+      <figure><img src="../output/previews/profile-06.jpg" alt="Construction"><figcaption><b>06</b>Services</figcaption></figure>
+      <figure><img src="../output/previews/profile-11.jpg" alt="Piassa project"><figcaption><b>11</b>Project</figcaption></figure>
+      <figure><img src="../output/previews/profile-16.jpg" alt="Clients page"><figcaption><b>16</b>Clients</figcaption></figure>
+      <figure><img src="../output/previews/profile-19.jpg" alt="Contact page"><figcaption><b>19</b>Contact</figcaption></figure>
+    </div>
+    <div class="abs bs-foot"><span>Star Angels Construction PLC · Brand sheet</span><b>03</b></div>
   </div>
 </section>
 

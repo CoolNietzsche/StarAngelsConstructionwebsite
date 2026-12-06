@@ -1,7 +1,12 @@
-/* Barlow Condensed (static weights) and Manrope (variable, 200–800). SIL OFL. */
+/* Barlow Condensed (static weights, roman + italic) and Manrope (variable 200–800). SIL OFL. */
 @font-face{font-family:'Barlow Condensed';font-weight:300;font-display:block;src:url('BarlowCondensed-300.woff2') format('woff2');}
 @font-face{font-family:'Barlow Condensed';font-weight:400;font-display:block;src:url('BarlowCondensed-400.woff2') format('woff2');}
 @font-face{font-family:'Barlow Condensed';font-weight:500;font-display:block;src:url('BarlowCondensed-500.woff2') format('woff2');}
 @font-face{font-family:'Barlow Condensed';font-weight:600;font-display:block;src:url('BarlowCondensed-600.woff2') format('woff2');}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:block;src:url('BarlowCondensed-700.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:block;src:url('BarlowCondensed-800.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-weight:900;font-display:block;src:url('BarlowCondensed-900.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:600;font-display:block;src:url('BarlowCondensed-600i.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:700;font-display:block;src:url('BarlowCondensed-700i.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:block;src:url('BarlowCondensed-800i.woff2') format('woff2');}
 @font-face{font-family:'Manrope';font-weight:200 800;font-display:block;src:url('Manrope-Variable.woff2') format('woff2-variations');}

@@ -35,5 +35,7 @@ Outputs in `profile/output/`:
 
 - Real projects, people and photos only. No AI or stock imagery presented as Star Angels work.
 - Unconfirmed facts use the `.tbc` marker and are never invented.
-- One red: `#DC000F` (from the logo), used as a signal only.
+- One red: `#DC000F` (from the logo), used boldly: full red fields, tabs and the emphasis word in each headline. Never the website's `#F05A3C`.
+- The Angle: every photo cut, band and tab leans 12°, the slant of the wordmark (lean = 0.2126 × height). Classes `.cut-r/.cut-l` (`--lean`) and `.cut-t/.cut-b` (`--rise`) in `print.css`.
+- Ink, Paper and Red grounds alternate through the document; headlines are Barlow Condensed ExtraBold with one phrase in ExtraBold Italic (`<em>`).
 - Each photo appears once in the profile; portraits share one 3:4 monochrome crop.
