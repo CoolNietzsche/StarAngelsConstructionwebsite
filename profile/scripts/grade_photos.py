@@ -65,6 +65,9 @@ PHOTOS = {
     "fikima": ("Fikima Realestate/IMG_2632.jpg", (0, 0.04, 1, 0.80)),
 }
 
+# colour portraits (same 3:4 crop, normal grade) where a page calls for colour
+COLOUR_PORTRAITS = {"portrait-yared-colour": "portrait-yared"}
+
 # name: (source, centre-x, top, width) as fractions; frame is always 3:4
 PORTRAITS = {
     "portrait-yared": ("website/yared-kebede-founder-portrait_9e1d8bd1.webp", 0.50, 0.03, 0.92),
@@ -145,8 +148,13 @@ def main() -> None:
             ch = round(cw * 4 / 3)
             left = max(0, min(w - cw, round(cx * w - cw / 2)))
             t = max(0, min(h - ch, round(top * h)))
-            save(mono(im.crop((left, t, left + cw, t + ch))), name)
+            crop = im.crop((left, t, left + cw, t + ch))
+            save(mono(crop), name)
             print(f"{name:20s} {cw}x{ch} (mono)")
+            for colour, base in COLOUR_PORTRAITS.items():
+                if base == name:
+                    save(grade(crop), colour)
+                    print(f"{colour:20s} {cw}x{ch} (colour)")
 
 
 if __name__ == "__main__":
